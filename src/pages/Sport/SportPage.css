@@ -1,0 +1,167 @@
+/* ===== Individual sport page ===== */
+
+.sport__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: clamp(2rem, 5vw, 5rem);
+  align-items: start;
+}
+
+.sport__lead {
+  margin: 0.6rem 0 0;
+  max-width: 760px;
+  font-family: var(--font-display);
+  font-size: clamp(1.45rem, 2.3vw, 1.95rem);
+  line-height: 1.4;
+  color: var(--green-deep);
+}
+
+.sport__label {
+  margin: 2.2rem 0 0.9rem;
+  font: 700 0.78rem / 1 var(--font-body);
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.sport__aside .sport__label {
+  margin-top: 0.4rem;
+}
+
+.sport__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sport__chips li {
+  padding: 0.6em 1.15em;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font: 600 0.92rem / 1.2 var(--font-body);
+}
+
+.sport__aside {
+  padding: 1.6rem 1.6rem 1.2rem;
+  background: var(--ivory);
+  border-top: 3px solid var(--gold);
+}
+.sport__others {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.sport__others li + li {
+  border-top: 1px solid var(--line);
+}
+.sport__others a {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.75rem 0;
+  color: var(--green-deep);
+  font: 600 0.98rem / 1.3 var(--font-body);
+  text-decoration: none;
+  transition: color 0.2s, padding 0.25s var(--ease);
+}
+.sport__others a:hover,
+.sport__others a:focus-visible {
+  color: var(--gold-text);
+  padding-left: 6px;
+}
+.sport__others .sport__all {
+  color: var(--gold-text);
+  font-weight: 700;
+}
+
+.sport__blocks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(1rem, 2vw, 1.6rem);
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+.sport__block {
+  position: relative;
+  padding: 1.7rem 1.6rem 1.6rem;
+  background: #fff;
+  border: 1px solid var(--line);
+  box-shadow: var(--shadow);
+}
+.sport__num {
+  display: block;
+  font: 600 2rem / 1 var(--font-display);
+  color: var(--gold);
+}
+.sport__block h3 {
+  margin: 0.7rem 0 0.5rem;
+  font: 600 1.45rem / 1.2 var(--font-display);
+  color: var(--green-deep);
+}
+.sport__block p {
+  margin: 0;
+  color: var(--ink);
+  line-height: 1.65;
+}
+.sport__block.is-pending {
+  background: var(--ivory);
+  box-shadow: none;
+  border-style: dashed;
+}
+.sport__block.is-pending p {
+  color: var(--muted);
+}
+.sport__tbc {
+  display: inline-block;
+  margin-top: 0.9rem;
+  font: 700 0.7rem / 1 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+
+/* chips on the Sports page that open a sport page */
+.pill-list li.pill-list__link {
+  padding: 0 !important;
+  background: transparent !important;
+  border: 0 !important;
+}
+a.chip-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45em;
+  padding: 0.62em 1.15em;
+  border-radius: 999px;
+  background: var(--green-soft);
+  color: var(--green-deep);
+  font: 600 0.95rem / 1.2 var(--font-body);
+  text-decoration: none;
+  transition: background 0.2s, color 0.2s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+a.chip-link span {
+  font-size: 0.85em;
+  opacity: 0.55;
+  transition: transform 0.25s var(--ease), opacity 0.2s;
+}
+a.chip-link:hover,
+a.chip-link:focus-visible {
+  background: var(--green);
+  color: #fff;
+  transform: translateY(-2px);
+  box-shadow: 0 10px 18px -12px rgba(20, 45, 37, 0.7);
+}
+a.chip-link:hover span,
+a.chip-link:focus-visible span {
+  opacity: 1;
+  transform: translateX(3px);
+}
+a.chip-link:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+@media (max-width: 860px) {
+  .sport__grid {
+    grid-template-columns: 1fr;
+  }
+}

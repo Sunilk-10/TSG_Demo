@@ -1,0 +1,103 @@
+/* ===== Language switch (top strip) ===== */
+.lang-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  white-space: nowrap;
+}
+.lang-switch__icon {
+  width: 15px;
+  height: 15px;
+  margin-right: 4px;
+  fill: currentColor;
+  opacity: 0.7;
+}
+.lang-switch__sep {
+  opacity: 0.45;
+  margin: 0 1px;
+}
+.lang-switch__btn {
+  padding: 3px 6px;
+  border: 0;
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.lang-switch__btn:hover {
+  color: var(--green);
+}
+.lang-switch__btn.is-on {
+  background: var(--green);
+  color: #fff;
+}
+.lang-switch__btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 1px;
+}
+
+/* ===== Hindi / Odia display ===== */
+/* fonts that include Devanagari and Odia letters, after the site fonts */
+html[data-site-lang='hi'] body {
+  font-family: var(--font-body), 'Noto Sans Devanagari', 'Nirmala UI', 'Mangal', sans-serif;
+}
+html[data-site-lang='or'] body {
+  font-family: var(--font-body), 'Noto Sans Oriya', 'Noto Sans Odia', 'Nirmala UI', 'Kalinga', sans-serif;
+}
+html[data-site-lang='hi'] :is(h1, h2, h3, h4) {
+  font-family: var(--font-display), 'Noto Serif Devanagari', 'Nirmala UI', serif;
+  letter-spacing: 0;
+}
+html[data-site-lang='or'] :is(h1, h2, h3, h4) {
+  font-family: var(--font-display), 'Noto Serif Oriya', 'Nirmala UI', 'Kalinga', serif;
+  letter-spacing: 0;
+}
+/* uppercase + wide letter-spacing breaks Indic letters */
+html[data-site-lang='hi'] *,
+html[data-site-lang='or'] * {
+  text-transform: none !important;
+}
+html[data-site-lang='hi'] :is(.eyebrow, .pride__title-top, .life__subtitle, .pride__subtitle, .pride__badge, .mini-heading),
+html[data-site-lang='or'] :is(.eyebrow, .pride__title-top, .life__subtitle, .pride__subtitle, .pride__badge, .mini-heading) {
+  letter-spacing: 0.02em !important;
+}
+/* Indic scripts need a little more line height */
+html[data-site-lang='hi'] body,
+html[data-site-lang='or'] body {
+  line-height: 1.75;
+}
+
+/* ===== hide Google Translate's own bar, tooltips and highlights ===== */
+body > .skiptranslate,
+iframe.skiptranslate,
+.goog-te-banner-frame,
+#goog-gt-tt,
+.goog-te-balloon-frame,
+.VIpgJd-ZVi9od-ORHb-OEVmcd,
+.VIpgJd-ZVi9od-aZ2wEe-wOHMyf,
+.VIpgJd-yAWNEb-L7lbkb {
+  display: none !important;
+}
+body {
+  top: 0 !important;
+  position: static;
+}
+.goog-text-highlight,
+font[style*='background-color'] {
+  background: none !important;
+  box-shadow: none !important;
+}
+
+/* ===== English-only page notice (Careers) ===== */
+.english-only-note {
+  margin: 0;
+  padding: 0.7rem 1rem;
+  background: var(--ivory);
+  border-bottom: 1px solid var(--line);
+  text-align: center;
+  font-size: 0.92rem;
+  color: var(--green-deep);
+}
