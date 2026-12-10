@@ -1,0 +1,134 @@
+/* ===== Admission-test pop-up (home page) ===== */
+html.cbt-popup-open,
+html.cbt-popup-open body {
+  overflow: hidden;
+}
+
+.cbt-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 9000; /* below the opening animation (10000), above the site header */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(14px, 3vw, 40px);
+  background: rgba(8, 20, 16, 0.72);
+  backdrop-filter: blur(3px);
+  animation: cbtFade 0.35s ease-out;
+}
+
+.cbt-popup__inner {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(14px, 2vw, 28px);
+  animation: cbtPop 0.45s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+.cbt-popup__banner {
+  display: block;
+  flex: none;
+  border-radius: 6px;
+  overflow: hidden;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.cbt-popup__banner:hover,
+.cbt-popup__banner:focus-visible {
+  transform: translateY(-4px);
+  box-shadow: 0 36px 70px -22px rgba(0, 0, 0, 0.7);
+}
+.cbt-popup__banner:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: 3px;
+}
+.cbt-popup__banner img {
+  display: block;
+  width: auto;
+  max-width: none;
+}
+
+/* both banners share one height that fits the screen, like the reference layout */
+.cbt-popup {
+  --cbt-scale: 0.6; /* size from Admin › Online Entrance Test › Home page pop-up */
+}
+.cbt-popup__inner.has-two .cbt-popup__banner img {
+  height: calc(min(74vh, 34vw) * var(--cbt-scale));
+}
+.cbt-popup__inner:not(.has-two) .cbt-popup__banner img {
+  height: calc(min(82vh, 58vw) * var(--cbt-scale));
+  max-width: 88vw;
+  width: auto;
+}
+
+.cbt-popup__close {
+  position: absolute;
+  top: -16px;
+  right: -16px;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #fff;
+  color: #142d25;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.35);
+  transition: transform 0.2s ease, background 0.2s;
+}
+.cbt-popup__close svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.6;
+  stroke-linecap: round;
+}
+.cbt-popup__close:hover {
+  transform: rotate(90deg);
+  background: #f3f3f0;
+}
+.cbt-popup__close:focus-visible {
+  outline: 3px solid #b68b43;
+  outline-offset: 2px;
+}
+
+/* phones & small tablets: only the tall banner, sized to the screen */
+@media (max-width: 860px) {
+  .cbt-popup__inner.has-two .cbt-popup__banner--landscape {
+    display: none;
+  }
+  .cbt-popup__inner.has-two .cbt-popup__banner img,
+  .cbt-popup__inner:not(.has-two) .cbt-popup__banner img {
+    height: auto;
+    /* phones: never smaller than 62% of the screen width, so the text stays readable */
+    width: clamp(62vw, calc(min(88vw, 440px) * (0.45 + var(--cbt-scale) * 0.55)), 88vw);
+    max-height: 80vh;
+    object-fit: contain;
+  }
+  .cbt-popup__close {
+    top: -14px;
+    right: -10px;
+  }
+}
+
+@keyframes cbtFade {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes cbtPop {
+  from {
+    opacity: 0;
+    transform: scale(0.92) translateY(14px);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cbt-popup,
+  .cbt-popup__inner {
+    animation: none;
+  }
+}

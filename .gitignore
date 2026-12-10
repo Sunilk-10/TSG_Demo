@@ -1,0 +1,45 @@
+# ---------- Dependencies (reinstalled with npm install) ----------
+node_modules/
+
+# ---------- Build output (rebuilt with npm run build) ----------
+dist/
+build/
+.vite/
+coverage/
+
+# ---------- Secrets / environment ----------
+.env
+.env.*
+!.env.example
+
+# ---------- Logs & temp files ----------
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+*.tmp
+*.swp
+
+# ---------- Server runtime data (generated, not source) ----------
+server/data/backups/
+server/data/import-attempted.json
+server/data/*.tmp
+
+# Job applications, enquiries, feedback contain personal data — never commit
+server/applications/
+server/enquiries/
+server/feedback/
+
+# ---------- Local working files (not used by the app) ----------
+Claude outputs/
+
+# ---------- OS files ----------
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---------- Editor / IDE ----------
+.vscode/
+.idea/
+*.sublime-*

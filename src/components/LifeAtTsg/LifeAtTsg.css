@@ -1,0 +1,253 @@
+/* ===== Life at TSG — sliding framed photos ===== */
+
+.life {
+  --frame: #a9cfef;
+  --shade: #16336a;
+  --gap: clamp(18px, 2.4vw, 34px);
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(3.5rem, 7vw, 6rem);
+  background: #fff;
+}
+
+.life__head {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.life__title {
+  position: relative;
+  display: inline-block;
+  margin: 0;
+  padding-bottom: 0.35em;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: clamp(2.2rem, 5vw, 4.2rem);
+  line-height: 1;
+  letter-spacing: 0.03em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+}
+.life__underline {
+  position: absolute;
+  left: -2%;
+  bottom: 0;
+  width: 104%;
+  height: 0.22em;
+  overflow: visible;
+}
+.life__underline path {
+  fill: none;
+  stroke: #b9bec4;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+
+.life__subtitle {
+  margin: clamp(0.9rem, 1.6vw, 1.3rem) 0 0;
+  font: 800 clamp(0.95rem, 1.6vw, 1.35rem) / 1.2 var(--font-body);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--green-deep);
+}
+
+/* ---------- slider ---------- */
+.life__viewport {
+  width: min(1480px, calc(100% - 2 * clamp(12px, 4vw, 70px)));
+  margin: clamp(2rem, 4vw, 3.5rem) auto 0;
+  padding: 18px 0; /* room for the torn edges */
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  cursor: grab;
+  mask-image: linear-gradient(90deg, transparent 0, #000 5%, #000 95%, transparent 100%);
+}
+.life__viewport.is-static {
+  mask-image: none;
+}
+.life__viewport:active {
+  cursor: grabbing;
+}
+.life__track {
+  display: flex;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  will-change: transform;
+}
+.life__viewport.is-static .life__track {
+  justify-content: center;
+}
+.life__slide {
+  flex: 0 0 calc(100% / var(--per, 4));
+  padding-inline: calc(var(--gap) / 2);
+}
+
+/* ---------- framed card ---------- */
+.life-card {
+  position: relative;
+  display: block;
+  padding: 7px;
+  background: var(--frame);
+  border-radius: 3px;
+  color: #fff;
+  text-decoration: none;
+  box-shadow: 0 18px 30px -20px rgba(15, 30, 60, 0.45);
+  transition: transform 0.4s var(--ease), box-shadow 0.4s var(--ease);
+}
+/* torn top and bottom edges */
+.life-card::before,
+.life-card::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 9px;
+  background-size: 200px 100%;
+  background-repeat: repeat-x;
+  pointer-events: none;
+}
+.life-card::before {
+  top: -8px;
+  background-image: var(--wave-top);
+}
+.life-card::after {
+  bottom: -8px;
+  background-image: var(--wave-bottom);
+  background-position: 83px 0;
+}
+.life-card:hover,
+.life-card:focus-visible {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 36px -20px rgba(15, 30, 60, 0.55);
+}
+.life-card:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 6px;
+}
+
+.life-card__photo {
+  position: relative;
+  display: block;
+  overflow: hidden;
+  background: #e7edf3;
+}
+.is-tall .life-card__photo {
+  aspect-ratio: 360 / 415;
+}
+.is-short .life-card__photo {
+  aspect-ratio: 360 / 262;
+}
+.life-card__photo img {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  object-fit: cover;
+  transition: transform 0.8s var(--ease);
+}
+.life-card:hover .life-card__photo img {
+  transform: scale(1.06);
+}
+/* deep fade at the bottom for the caption */
+.life-card__photo::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    transparent 38%,
+    color-mix(in srgb, var(--shade) 55%, transparent) 66%,
+    var(--shade) 100%
+  );
+}
+
+.life-card__caption {
+  position: absolute;
+  left: 12%;
+  right: 12%;
+  bottom: 18%;
+  text-align: center;
+  font: 800 clamp(0.82rem, 1.05vw, 1rem) / 1.35 var(--font-body);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: #fff;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+}
+.is-short .life-card__caption {
+  bottom: 14%;
+}
+
+/* ---------- dots ---------- */
+.life__dots {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: clamp(1.8rem, 3.5vw, 3rem);
+  padding-inline: 1rem;
+}
+.life__dot {
+  width: 30px;
+  height: 9px;
+  padding: 0;
+  border: 0;
+  border-radius: 99px;
+  background: #f1a3ac;
+  cursor: pointer;
+  transition: width 0.4s var(--ease), background 0.4s;
+}
+.life__dot.is-on {
+  width: 50px;
+  background: #d71f30;
+}
+.life__dot:focus-visible {
+  outline: 2px solid #d71f30;
+  outline-offset: 3px;
+}
+
+.life__more {
+  margin: clamp(1.5rem, 3vw, 2.2rem) 0 0;
+  text-align: center;
+}
+
+@media (max-width: 559px) {
+  .life__dots { gap: 7px; }
+  .life__dot { width: 16px; height: 7px; }
+  .life__dot.is-on { width: 32px; }
+  .life__slide.is-short .life-card__photo {
+    aspect-ratio: 360 / 300;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .life-card,
+  .life-card__photo img {
+    transition: none;
+  }
+}
+
+/* ---------- variants ---------- */
+.life--soft {
+  background: var(--ivory);
+}
+.life--md {
+  padding-block: clamp(2.8rem, 5.5vw, 4.5rem);
+}
+.life--md .life__title {
+  font-size: clamp(1.9rem, 3.8vw, 3.2rem);
+}
+.life--md .life__viewport {
+  margin-top: clamp(1.6rem, 3vw, 2.6rem);
+}
+
+/* cards that open a full-screen viewer are buttons */
+button.life-card {
+  width: 100%;
+  border: 0;
+  font: inherit;
+  text-align: inherit;
+  cursor: zoom-in;
+}
