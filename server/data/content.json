@@ -1,0 +1,2550 @@
+{
+  "version": 1,
+  "school": {
+    "name": "TIMES SCHOLARS GURUKUL",
+    "displayName": "Times Scholars Gurukul",
+    "shortName": "TSG",
+    "board": "CBSE",
+    "type": "Residential & day-boarding school",
+    "trust": "Nilachal Educational Trust",
+    "address": {
+      "line1": "444, Gothapatana, Malipada",
+      "line2": "Khandagiri, Bhubaneswar",
+      "state": "Odisha",
+      "pin": "751003",
+      "country": "India"
+    },
+    "phones": [
+      "9438782020",
+      "8249316216",
+      "9040090653"
+    ],
+    "whatsapp": "919438782020",
+    "email": "info@netgurukul.in",
+    "officialSite": "https://www.tsggurukul.com",
+    "registrationUrl": "https://www.tsggurukul.com/application",
+    "cbtPortalUrl": "https://tsggurukul.cbtexam.in/",
+    "cbtEnabled": false,
+    "cbtClosedMessage": "Online entrance test registration is currently closed. Please check back soon or contact the admissions office for the next test dates.",
+    "feeDetailsUrl": "https://www.tsggurukul.com/pages/fee-details",
+    "prospectusUrl": "",
+    "admissionSession": "2027–28",
+    "social": [
+      {
+        "label": "Facebook",
+        "url": "https://www.facebook.com/tsggurukulbbsr"
+      },
+      {
+        "label": "Instagram",
+        "url": "https://www.instagram.com/tsggurukul"
+      },
+      {
+        "label": "YouTube",
+        "url": "https://www.youtube.com/@tsggurukul1215"
+      },
+      {
+        "label": "LinkedIn",
+        "url": "https://www.linkedin.com/in/timesgurukulbbsr"
+      }
+    ]
+  },
+  "home": {
+    "heroEyebrow": "Discover the TSG experience",
+    "heroTitle": "Where Learning\nMeets Possibility",
+    "heroLead": "Discover an enriching educational experience that nurtures knowledge, creativity, character and confidence.",
+    "welcomeEyebrow": "Welcome to Times Scholars Gurukul",
+    "welcomeTitle": "Education rooted in values, open to the world",
+    "welcomeLead": "Set in Khandagiri, Bhubaneswar, TSG is a CBSE residential school where the Gurukul tradition meets modern classrooms.",
+    "welcomeText": "Run by the Nilachal Educational Trust, the school nurtures every child’s social, emotional, physical and intellectual growth — so that students leave not only well taught, but confident, independent and grounded in values.",
+    "stats": [
+      {
+        "value": "CBSE",
+        "label": "Curriculum"
+      },
+      {
+        "value": "~1,000",
+        "label": "Boarding capacity"
+      },
+      {
+        "value": "24×7",
+        "label": "Health unit"
+      }
+    ],
+    "galleryTitle": "Moments from campus",
+    "galleryText": "A glimpse of everyday life at TSG — classrooms, playing fields, celebrations and the hostel community."
+  },
+  "leaders": {
+    "eyebrow": "Pillar of TSG",
+    "title": "Messages from our leadership",
+    "items": [
+      {
+        "id": "chairman",
+        "name": "Dr. Sarada Mishra",
+        "designation": "Founder & Chairman",
+        "photo": "/uploads/chairman-dr-sarada-mishra-b8676b6c1d.jpg",
+        "show": true,
+        "message": "Education is the strength that empowers every individual. In today’s competitive world, Times Scholars Gurukul — a unit of the Nilachal Educational Trust — is committed to providing quality education that nurtures growth and excellence.\n\nEvery new challenge brings fresh experience and helps us raise our standards higher. My vision is to create an environment where every child feels at home — a place where students discover their full potential and shape their future with confidence.\n\nOur dream is for TSG Gurukul to grow into an institution of national standing, comparable to the IITs, and to leave a lasting legacy for generations to come."
+      },
+      {
+        "id": "leader-mxa0c6sx",
+        "name": "Dr. Siba Prasad Mishra",
+        "designation": "Director",
+        "photo": "",
+        "message": "Every new challenge brings fresh experience and helps us raise our standards higher. My vision is to create an environment where every child feels at home — a place where students discover their full potential and shape their future with confidence.",
+        "show": true
+      }
+    ]
+  },
+  "pride": {
+    "show": true,
+    "titleTop": "The Pride of",
+    "title": "Times Scholars Gurukul",
+    "resultLabel": "CBSE Class X Result",
+    "year": "2025-26",
+    "subtitle": "These results are not just marks — they are milestones of hard work, dedication and excellence",
+    "speed": "normal",
+    "items": [
+      {
+        "id": "pride-1",
+        "name": "Bapu Behera",
+        "score": "98%",
+        "photo": "",
+        "theme": "emerald",
+        "show": true
+      },
+      {
+        "id": "pride-2",
+        "name": "Student Name",
+        "score": "97%",
+        "photo": "",
+        "theme": "sapphire",
+        "show": true
+      },
+      {
+        "id": "pride-3",
+        "name": "Student Name",
+        "score": "96%",
+        "photo": "",
+        "theme": "burgundy",
+        "show": true
+      },
+      {
+        "id": "pride-4",
+        "name": "Student Name",
+        "score": "96%",
+        "photo": "",
+        "theme": "champagne",
+        "show": true
+      },
+      {
+        "id": "pride-5",
+        "name": "Student Name",
+        "score": "95%",
+        "photo": "",
+        "theme": "amethyst",
+        "show": true
+      },
+      {
+        "id": "pride-6",
+        "name": "Student Name",
+        "score": "95%",
+        "photo": "",
+        "theme": "peacock",
+        "show": true
+      },
+      {
+        "id": "pride-7",
+        "name": "Student Name",
+        "score": "94%",
+        "photo": "",
+        "theme": "rosegold",
+        "show": true
+      },
+      {
+        "id": "pride-8",
+        "name": "Student Name",
+        "score": "94%",
+        "photo": "",
+        "theme": "midnight",
+        "show": true
+      },
+      {
+        "id": "pride-9",
+        "name": "Student Name",
+        "score": "93%",
+        "photo": "",
+        "theme": "ruby",
+        "show": true
+      },
+      {
+        "id": "pride-10",
+        "name": "Student Name",
+        "score": "93%",
+        "photo": "",
+        "theme": "pearl",
+        "show": true
+      },
+      {
+        "id": "pride-11",
+        "name": "Student Name",
+        "score": "92%",
+        "photo": "",
+        "theme": "plum",
+        "show": true
+      },
+      {
+        "id": "pride-12",
+        "name": "Student Name",
+        "score": "92%",
+        "photo": "",
+        "theme": "forest",
+        "show": true
+      },
+      {
+        "id": "pride-13",
+        "name": "Student Name",
+        "score": "91%",
+        "photo": "",
+        "theme": "onyx",
+        "show": true
+      },
+      {
+        "id": "pride-14",
+        "name": "Student Name",
+        "score": "91%",
+        "photo": "",
+        "theme": "copper",
+        "show": true
+      },
+      {
+        "id": "pride-15",
+        "name": "Student Name",
+        "score": "90%",
+        "photo": "",
+        "theme": "bronze",
+        "show": true
+      }
+    ]
+  },
+  "life": {
+    "show": true,
+    "title": "Life at TSG",
+    "subtitle": "Bhubaneswar Campus",
+    "frame": "sky",
+    "autoplay": true,
+    "speed": "normal",
+    "linkLabel": "View full gallery",
+    "galleryDesign": true,
+    "items": []
+  },
+  "sports": {
+    "intro": "Choose a sport to see how TSG students train, compete and grow through it.",
+    "items": [
+      {
+        "slug": "karate",
+        "name": "Karate",
+        "show": true,
+        "tagline": "Discipline, focus and medals at national and international level.",
+        "metaTitle": "Karate Classes for Students in Bhubaneswar",
+        "metaDescription": "Karate at Times Scholars Gurukul, Bhubaneswar: trained by an experienced coach, TSG students have won medals at national and international karate competitions.",
+        "intro": "Karate is a particular point of pride at Times Scholars Gurukul. Training builds self-discipline, confidence and physical fitness, and gives students a safe way to learn self-defence.",
+        "highlights": [
+          "Self-discipline",
+          "Self-defence",
+          "Focus and confidence",
+          "Strength and flexibility",
+          "Belt gradings",
+          "Competition experience"
+        ],
+        "blocks": [
+          {
+            "heading": "Championship tradition",
+            "text": "Under an experienced trainer, TSG karate students have won medals and certificates at national and international competitions."
+          },
+          {
+            "heading": "How students train",
+            "text": "Regular sessions cover warm-ups, basic techniques (kihon), forms (kata) and controlled sparring (kumite), with respect and safety at the heart of every class."
+          },
+          {
+            "heading": "More than a sport",
+            "text": "The habits karate teaches — patience, punctuality and calm under pressure — carry over into the classroom and everyday life on campus."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the karate facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "football",
+        "name": "Football",
+        "show": true,
+        "tagline": "Teamwork, fitness and the thrill of the beautiful game.",
+        "metaTitle": "Football for School Students in Bhubaneswar",
+        "metaDescription": "Football at Times Scholars Gurukul, Bhubaneswar: students build teamwork, stamina and game sense, and represent TSG in inter-school football competitions.",
+        "intro": "Football is one of the most loved games on the TSG campus. It teaches students to communicate, work as a team and keep going when the match gets tough.",
+        "highlights": [
+          "Teamwork",
+          "Stamina and speed",
+          "Ball control",
+          "Game strategy",
+          "Inter-school matches"
+        ],
+        "blocks": [
+          {
+            "heading": "Playing as a team",
+            "text": "Students learn passing, positioning and support play, and discover that every player matters — on the pitch and off it."
+          },
+          {
+            "heading": "Inter-school football",
+            "text": "TSG students take part in inter-school football competitions, gaining match experience and representing the school with pride."
+          },
+          {
+            "heading": "Fitness for life",
+            "text": "Regular training improves endurance, agility and coordination, and gives boarders a healthy outlet after the school day."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the football facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "basketball",
+        "name": "Basketball",
+        "show": true,
+        "tagline": "Fast feet, quick thinking and team spirit.",
+        "metaTitle": "Basketball for School Students in Bhubaneswar",
+        "metaDescription": "Basketball at Times Scholars Gurukul, Bhubaneswar: students develop agility, coordination and teamwork and compete in inter-school basketball events.",
+        "intro": "Basketball rewards speed, coordination and quick decisions. At TSG it is a favourite for students who enjoy a fast-paced team game.",
+        "highlights": [
+          "Agility",
+          "Hand–eye coordination",
+          "Quick decision-making",
+          "Teamwork",
+          "Inter-school matches"
+        ],
+        "blocks": [
+          {
+            "heading": "Skills on the court",
+            "text": "Students practise dribbling, passing, shooting and defence, building skill step by step through drills and friendly games."
+          },
+          {
+            "heading": "Inter-school basketball",
+            "text": "TSG teams take part in inter-school basketball competitions, learning to play under pressure and to win and lose with grace."
+          },
+          {
+            "heading": "Healthy and active",
+            "text": "Basketball keeps students active and alert, improving fitness, balance and stamina."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the basketball facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "volleyball",
+        "name": "Volleyball",
+        "show": true,
+        "tagline": "Every rally is a lesson in trust and timing.",
+        "metaTitle": "Volleyball for School Students in Bhubaneswar",
+        "metaDescription": "Volleyball at Times Scholars Gurukul, Bhubaneswar: students build coordination, communication and team spirit and play in inter-school volleyball competitions.",
+        "intro": "Volleyball depends on trust — no player can win a point alone. TSG students learn timing, communication and how to lift each other up.",
+        "highlights": [
+          "Communication",
+          "Timing and reflexes",
+          "Serving and spiking",
+          "Team spirit",
+          "Inter-school matches"
+        ],
+        "blocks": [
+          {
+            "heading": "Learning the game",
+            "text": "Students practise serving, passing, setting and blocking, and learn rotation and court positions."
+          },
+          {
+            "heading": "Inter-school volleyball",
+            "text": "TSG students compete in inter-school volleyball competitions, gaining confidence and match experience."
+          },
+          {
+            "heading": "Fitness and focus",
+            "text": "The game sharpens reflexes, jumping power and concentration — skills that help in every part of school life."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the volleyball facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "cricket",
+        "name": "Cricket",
+        "show": true,
+        "tagline": "Patience, strategy and the spirit of the game.",
+        "metaTitle": "Cricket for School Students in Bhubaneswar",
+        "metaDescription": "Cricket at Times Scholars Gurukul, Bhubaneswar: students learn batting, bowling and fielding, build patience and teamwork, and play inter-school cricket.",
+        "intro": "Cricket teaches patience, concentration and fair play. At TSG, students learn the skills of the game and the values that come with it.",
+        "highlights": [
+          "Batting",
+          "Bowling",
+          "Fielding",
+          "Patience and focus",
+          "Sportsmanship",
+          "Inter-school matches"
+        ],
+        "blocks": [
+          {
+            "heading": "Building the basics",
+            "text": "Students practise batting technique, bowling actions and fielding drills, with an emphasis on safety and good habits."
+          },
+          {
+            "heading": "Inter-school cricket",
+            "text": "TSG students take part in inter-school cricket competitions, learning to plan, adapt and play as a team."
+          },
+          {
+            "heading": "The spirit of cricket",
+            "text": "Respect for teammates, opponents and umpires is part of every game the students play."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the cricket facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "chess",
+        "name": "Chess",
+        "show": true,
+        "tagline": "Sharpening minds one move at a time.",
+        "metaTitle": "Chess for School Students in Bhubaneswar",
+        "metaDescription": "Chess at Times Scholars Gurukul, Bhubaneswar: students build concentration, logical thinking and planning skills and compete in inter-school chess events.",
+        "intro": "Chess builds concentration, memory and logical thinking. It is a sport where every student, of any age, can compete on equal terms.",
+        "highlights": [
+          "Logical thinking",
+          "Concentration",
+          "Planning ahead",
+          "Patience",
+          "Inter-school tournaments"
+        ],
+        "blocks": [
+          {
+            "heading": "Thinking ahead",
+            "text": "Students learn openings, tactics and endgames, and practise calculating several moves ahead."
+          },
+          {
+            "heading": "Inter-school chess",
+            "text": "TSG students take part in inter-school chess competitions, learning to stay calm and focused under tournament conditions."
+          },
+          {
+            "heading": "Benefits in the classroom",
+            "text": "The problem-solving and patience chess demands support learning in mathematics, science and beyond."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the chess facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "badminton",
+        "name": "Badminton",
+        "show": true,
+        "tagline": "Speed, precision and quick reflexes.",
+        "metaTitle": "Badminton for School Students in Bhubaneswar",
+        "metaDescription": "Badminton at Times Scholars Gurukul, Bhubaneswar: students develop speed, reflexes and precision and play in inter-school badminton competitions.",
+        "intro": "Badminton is one of the fastest racket sports in the world. TSG students enjoy it for fitness, fun and friendly competition.",
+        "highlights": [
+          "Reflexes",
+          "Footwork",
+          "Precision",
+          "Singles and doubles",
+          "Inter-school matches"
+        ],
+        "blocks": [
+          {
+            "heading": "Skills and technique",
+            "text": "Students practise grips, footwork, clears, drops and smashes, playing both singles and doubles."
+          },
+          {
+            "heading": "Inter-school badminton",
+            "text": "TSG students take part in inter-school badminton competitions, building confidence and match temperament."
+          },
+          {
+            "heading": "Fun and fitness",
+            "text": "Badminton improves agility and stamina and is a popular indoor game for residential students."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the badminton facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "kabaddi",
+        "name": "Kabaddi",
+        "show": true,
+        "tagline": "Strength, strategy and a proud Indian tradition.",
+        "metaTitle": "Kabaddi for School Students in Bhubaneswar",
+        "metaDescription": "Kabaddi at Times Scholars Gurukul, Bhubaneswar: students build strength, agility, breath control and teamwork through this traditional Indian sport.",
+        "intro": "Kabaddi is a fast, high-energy Indian sport that combines strength, agility and tactics. It teaches students courage, teamwork and quick thinking.",
+        "highlights": [
+          "Strength and agility",
+          "Breath control",
+          "Raiding and defending",
+          "Teamwork",
+          "Indian sporting heritage"
+        ],
+        "blocks": [
+          {
+            "heading": "A traditional Indian sport",
+            "text": "Kabaddi connects students with one of India’s oldest team games, now played at the highest levels across the country."
+          },
+          {
+            "heading": "How students train",
+            "text": "Sessions focus on raiding and defensive skills, footwork, holds and team tactics, always with safety and fair play first."
+          },
+          {
+            "heading": "Team spirit",
+            "text": "Every raid relies on the team behind it, so students learn to plan together and support one another."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the kabaddi facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      },
+      {
+        "slug": "horse-riding",
+        "name": "Horse riding",
+        "show": true,
+        "tagline": "Confidence, balance and a bond with nature.",
+        "metaTitle": "Horse Riding for Students in Bhubaneswar",
+        "metaDescription": "Horse riding at Times Scholars Gurukul, Bhubaneswar: part of the adventure and extracurricular programme, building balance, confidence and responsibility.",
+        "intro": "Horse riding is part of the adventure activities at TSG. Students build balance, posture and confidence, and learn to care for and respect animals.",
+        "highlights": [
+          "Balance and posture",
+          "Confidence",
+          "Care for animals",
+          "Adventure",
+          "Responsibility"
+        ],
+        "blocks": [
+          {
+            "heading": "Adventure on campus",
+            "text": "Horse riding and adventure activities are part of the extracurricular offering at Times Scholars Gurukul."
+          },
+          {
+            "heading": "Learning to ride",
+            "text": "Students start with the basics of mounting, posture and control, progressing at a safe and comfortable pace under supervision."
+          },
+          {
+            "heading": "Lessons beyond riding",
+            "text": "Riding teaches patience, empathy and responsibility as students learn to understand and care for their horse."
+          },
+          {
+            "heading": "Facilities and coaching",
+            "text": "Details of the horse riding facilities, coaching staff and practice schedule are awaiting school approval.",
+            "pending": true
+          }
+        ],
+        "photos": []
+      }
+    ]
+  },
+  "fees": {
+    "show": true,
+    "session": "2026–27",
+    "title": "Fee Details",
+    "intro": "Fees for residential schooling at Times Scholars Gurukul for the 2026–27 academic year. Choose a campus to see its fees.",
+    "campuses": [
+      {
+        "id": "gothapatna",
+        "name": "Bhubaneswar – Gothapatna",
+        "show": true
+      },
+      {
+        "id": "balakati",
+        "name": "Bhubaneswar – Balakati",
+        "show": true
+      },
+      {
+        "id": "puri",
+        "name": "Puri – Balanga",
+        "show": true
+      }
+    ],
+    "oneTime": [
+      {
+        "label": "Registration fee",
+        "note": "Non-refundable",
+        "amounts": {
+          "gothapatna": "1000",
+          "balakati": "1000",
+          "puri": "1000"
+        }
+      },
+      {
+        "label": "Admission fee",
+        "note": "Non-refundable",
+        "amounts": {
+          "gothapatna": "60000",
+          "balakati": "30000",
+          "puri": "30000"
+        }
+      },
+      {
+        "label": "Re-admission fee",
+        "note": "Non-refundable",
+        "amounts": {
+          "gothapatna": "",
+          "balakati": "",
+          "puri": "15000"
+        }
+      },
+      {
+        "label": "Caution money",
+        "note": "Refundable, subject to hostel clearance",
+        "amounts": {
+          "gothapatna": "6000",
+          "balakati": "5000",
+          "puri": "5000"
+        }
+      }
+    ],
+    "classFees": [
+      {
+        "label": "Nursery – Std II",
+        "amounts": {
+          "gothapatna": "13000",
+          "balakati": "",
+          "puri": "8000"
+        }
+      },
+      {
+        "label": "Std III – V",
+        "amounts": {
+          "gothapatna": "14000",
+          "balakati": "",
+          "puri": "8000"
+        }
+      },
+      {
+        "label": "Std VI – VIII",
+        "amounts": {
+          "gothapatna": "15000",
+          "balakati": "12000",
+          "puri": "8000"
+        }
+      },
+      {
+        "label": "Std IX – X",
+        "amounts": {
+          "gothapatna": "16000",
+          "balakati": "13000",
+          "puri": "8000"
+        }
+      },
+      {
+        "label": "Std XI – XII (CBSE)",
+        "amounts": {
+          "gothapatna": "19000",
+          "balakati": "15000",
+          "puri": "10000"
+        }
+      },
+      {
+        "label": "+2 CHSE",
+        "amounts": {
+          "gothapatna": "13000",
+          "balakati": "10000",
+          "puri": "8000"
+        }
+      }
+    ],
+    "yearlyDiscountPercent": "5",
+    "rules": [
+      "Fees can be paid monthly, quarterly (three months’ fees — four quarters a year) or yearly.",
+      "Pay on or before the 10th of each month. After that, a late fee of ₹300 per day applies. If the 10th is a bank holiday, payment on the next working day carries no late fee.",
+      "Cheques are accepted without late fee up to the 7th of the month. A dishonoured cheque attracts a ₹500 penalty plus the late fee.",
+      "Part payments are not accepted."
+    ],
+    "paymentModes": [
+      {
+        "title": "TSG Gurukul app",
+        "text": "Pay through the TSG Gurukul app, available on the Play Store and App Store."
+      },
+      {
+        "title": "Online on the website",
+        "text": "Log in with the user ID and password issued by the school."
+      },
+      {
+        "title": "Cheque or demand draft",
+        "text": "In favour of “TIMES SCHOLARS’ GURUKUL”. Write the admission number, student’s name, class and phone number on the back."
+      },
+      {
+        "title": "At the school counter",
+        "text": "Pay in cash or by QR code at the fee counter."
+      },
+      {
+        "title": "Bank transfer",
+        "text": "NEFT / RTGS or payment gateway to the school account. Account details are available from the school office."
+      }
+    ],
+    "conditions": [
+      "Registration fee, admission fee and fees paid are non-refundable and non-transferable. Caution money is refundable after hostel clearance.",
+      "Non-payment of fees may lead to loss of the seat, withholding of reports or results, or exclusion from school.",
+      "To withdraw, apply for a Transfer Certificate through the parent portal, the app or the school counter. A transfer fee of ₹1,250 applies."
+    ],
+    "separateCosts": [
+      "Uniform",
+      "Books",
+      "Study tour",
+      "Medicine",
+      "School events",
+      "Olympiads"
+    ],
+    "extras": [
+      {
+        "label": "JEE / NEET coaching",
+        "provider": "Physicswallah / Kota",
+        "amount": "",
+        "note": "Optional"
+      },
+      {
+        "label": "CIVIL SERVICES foundation coaching",
+        "provider": "Vajirao",
+        "amount": "75000",
+        "note": "Optional"
+      },
+      {
+        "label": "CPT Foundation coaching",
+        "provider": "Vajirao",
+        "amount": "80000",
+        "note": "Optional"
+      }
+    ],
+    "disclaimer": "Fees are as published by the school for the 2026–27 academic year and may be revised. Please confirm with the school office before paying."
+  },
+  "contact": {
+    "title": "Contact Us",
+    "intro": "We would love to hear from you. Reach the right team directly, or visit us on campus in Khandagiri, Bhubaneswar.",
+    "officeHours": "",
+    "admissionPhones": [
+      "9438782020",
+      "7326014177",
+      "9777033020",
+      "8249316216",
+      "9040090653"
+    ],
+    "departments": [
+      {
+        "label": "Admissions",
+        "email": "admissions@netgurukul.in",
+        "text": "Admission process, eligibility, entrance test and campus visits."
+      },
+      {
+        "label": "Careers",
+        "email": "career@netgurukul.in",
+        "text": "Job applications and recruitment."
+      },
+      {
+        "label": "General enquiries",
+        "email": "info@netgurukul.in",
+        "text": "Any other questions about the school."
+      }
+    ],
+    "feedback": [
+      {
+        "label": "Feedback",
+        "email": "feedbacks@netgurukul.in",
+        "text": "Suggestions and feedback for the school."
+      },
+      {
+        "label": "Grievances",
+        "email": "grievances@netgurukul.in",
+        "text": "Concerns or complaints — handled confidentially."
+      }
+    ],
+    "feedbackForm": {
+      "enabled": true,
+      "notifyEnabled": true,
+      "feedbackEmails": [
+        "feedbacks@netgurukul.in"
+      ],
+      "grievanceEmails": [
+        "feedbacks@netgurukul.in"
+      ],
+      "confirmParent": true,
+      "confirmMessage": "Thank you for writing to Times Scholars Gurukul. Your message has reached the school and will be reviewed by the concerned team. Grievances are handled confidentially, and we will contact you if we need more details. Please keep your reference number for any follow-up."
+    },
+    "map": {
+      "lat": "20.28525221290001",
+      "lng": "85.74595552503088",
+      "label": "TSG Gurukul School, Bhubaneswar"
+    }
+  },
+  "careers": {
+    "hiring": true,
+    "title": "Careers at TSG",
+    "intro": "Join the Times Scholars Gurukul family. We are looking for passionate educators and professionals for teaching, administration, operations, student welfare, hostel and kitchen roles.",
+    "closedMessage": "There are no open positions right now. You are welcome to email your CV for future openings.",
+    "applyEmail": "career@netgurukul.in",
+    "enquiryPhone": "9438782020",
+    "image": "",
+    "acceptOnline": true,
+    "notifyEnabled": true,
+    "notifyEmails": [
+      "career@netgurukul.in"
+    ],
+    "confirmApplicant": true,
+    "confirmMessage": "Thank you for applying to Times Scholars Gurukul. Our HR team will review your application and contact you if you are shortlisted. Please keep your reference number for any future correspondence.",
+    "salaryNote": "Salary: as per industry standards, negotiable.",
+    "locations": [
+      "Bhubaneswar (Gothapatna / Balakati)",
+      "Puri (Balanga)",
+      "Kalahandi (Kesinga)"
+    ],
+    "howToApply": [
+      "Apply online with your CV (PDF), or email it to the careers address mentioning the position in the subject line.",
+      "Apply within 7 days of the advertisement.",
+      "Shortlisted candidates will be contacted for an interview.",
+      "Bring your updated CV and copies of your certificates to the interview."
+    ],
+    "jobs": [
+      {
+        "id": "academic-head",
+        "title": "House keeping ",
+        "category": "Academic",
+        "posts": "1",
+        "experience": "8+ years",
+        "qualification": "Master’s in Education (M.Ed. preferred)",
+        "details": "8–10 years of teaching experience, including 3+ years in academic leadership.",
+        "show": true
+      },
+      {
+        "id": "academic-coordinator",
+        "title": "Academic Coordinator",
+        "category": "Academic",
+        "posts": "1",
+        "experience": "5+ years",
+        "qualification": "Postgraduate in Education (B.Ed./M.Ed. preferred)",
+        "details": "5 years of teaching, including 2+ years in coordination.",
+        "show": true
+      },
+      {
+        "id": "hod",
+        "title": "Heads of Department",
+        "category": "Academic",
+        "posts": "10",
+        "experience": "8+ years",
+        "qualification": "Master’s in the subject; B.Ed. mandatory",
+        "details": "English, Maths, Science, Social Science, Computer Science, Commerce, Physical Education. 8–10 years of teaching with 3–5 years in leadership.",
+        "show": true
+      },
+      {
+        "id": "ntt",
+        "title": "NTT (Nursery Teacher)",
+        "category": "Academic",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "NTT diploma",
+        "details": "Female candidates only.",
+        "show": true
+      },
+      {
+        "id": "prt",
+        "title": "PRT (Primary Teacher)",
+        "category": "Academic",
+        "posts": "1",
+        "experience": "3+ years",
+        "qualification": "Graduate with B.Ed.",
+        "details": "English, Maths, EVS and other primary subjects.",
+        "show": true
+      },
+      {
+        "id": "tgt",
+        "title": "TGT (Trained Graduate Teacher)",
+        "category": "Academic",
+        "posts": "1",
+        "experience": "5+ years",
+        "qualification": "Graduate with B.Ed.",
+        "details": "Maths, Science, Social Studies, English, Hindi, Sanskrit, French.",
+        "show": true
+      },
+      {
+        "id": "pgt",
+        "title": "PGT (Post Graduate Teacher)",
+        "category": "Academic",
+        "posts": "1",
+        "experience": "5+ years",
+        "qualification": "Postgraduate with B.Ed.",
+        "details": "Science, Commerce, Humanities.",
+        "show": true
+      },
+      {
+        "id": "admin-head",
+        "title": "Administrative Head",
+        "category": "Administration",
+        "posts": "1",
+        "experience": "5+ years",
+        "qualification": "Graduate / PG in Management or Administration",
+        "details": "5–10 years in school administration.",
+        "show": true
+      },
+      {
+        "id": "operations-head",
+        "title": "Operations Head",
+        "category": "Administration",
+        "posts": "1",
+        "experience": "8+ years",
+        "qualification": "Graduate / PG in Management",
+        "details": "8–10 years in operations; CBSE/ICSE/IB/IGCSE school experience is an advantage.",
+        "show": true
+      },
+      {
+        "id": "manager-operations",
+        "title": "Manager (Operations)",
+        "category": "Administration",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Bachelor’s in Business Administration or Management (Master’s preferred)",
+        "details": "",
+        "show": true
+      },
+      {
+        "id": "marketing-head",
+        "title": "Marketing Head",
+        "category": "Administration",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Bachelor’s in Marketing or Business (MBA preferred)",
+        "details": "Experience leading marketing.",
+        "show": true
+      },
+      {
+        "id": "hr",
+        "title": "HR Executive",
+        "category": "Administration",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Bachelor’s / Master’s in HR or Business Administration",
+        "details": "Familiar with HR software and MS Office.",
+        "show": true
+      },
+      {
+        "id": "accounts-manager",
+        "title": "Accounts Manager",
+        "category": "Accounts & Legal",
+        "posts": "1",
+        "experience": "5+ years",
+        "qualification": "Bachelor’s / Master’s in Commerce or Accounting",
+        "details": "Proficient in Tally and Excel.",
+        "show": true
+      },
+      {
+        "id": "accounts-executive",
+        "title": "Accounts Executive",
+        "category": "Accounts & Legal",
+        "posts": "1",
+        "experience": "2+ years",
+        "qualification": "Bachelor’s in Commerce or Accounting",
+        "details": "2–3 years of experience; Tally.",
+        "show": true
+      },
+      {
+        "id": "legal-advisor",
+        "title": "Legal Advisor",
+        "category": "Accounts & Legal",
+        "posts": "1",
+        "experience": "10+ years",
+        "qualification": "LLB (LLM preferred)",
+        "details": "Knowledge of labour, education and contract law.",
+        "show": true
+      },
+      {
+        "id": "welfare-officer",
+        "title": "Student Welfare Officer",
+        "category": "Student Welfare",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Degree in Social Work, Psychology, Education or related field",
+        "details": "Counselling experience.",
+        "show": true
+      },
+      {
+        "id": "senior-counselor",
+        "title": "Senior Counsellor",
+        "category": "Student Welfare",
+        "posts": "1",
+        "experience": "5+ years",
+        "qualification": "Master’s in Psychology or Counselling",
+        "details": "5 years as a school counsellor.",
+        "show": true
+      },
+      {
+        "id": "canteen-manager",
+        "title": "Canteen Manager",
+        "category": "Hostel & Kitchen",
+        "posts": "1",
+        "experience": "3+ years",
+        "qualification": "Graduate (Hotel Management preferred)",
+        "details": "3–5 years in food service.",
+        "show": true
+      },
+      {
+        "id": "cook",
+        "title": "Cook",
+        "category": "Hostel & Kitchen",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Experience preparing healthy meals",
+        "details": "Institutional kitchen experience preferred.",
+        "show": true
+      },
+      {
+        "id": "hostel-supervisor",
+        "title": "Hostel Supervisor",
+        "category": "Hostel & Kitchen",
+        "posts": "1",
+        "experience": "3+ years",
+        "qualification": "Any graduate degree",
+        "details": "3–5 years in a residential school.",
+        "show": true
+      },
+      {
+        "id": "hostel-warden",
+        "title": "Hostel Warden",
+        "category": "Hostel & Kitchen",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Graduate preferred",
+        "details": "Warden experience desirable.",
+        "show": true
+      },
+      {
+        "id": "office-attendant",
+        "title": "Office Attendant",
+        "category": "Support Staff",
+        "posts": "1",
+        "experience": "1+ year",
+        "qualification": "Minimum 10th pass",
+        "details": "Office support, cleaning and gate duty.",
+        "show": true
+      }
+    ]
+  },
+  "media": {
+    "logo": "/uploads/tsg-logo-6696885bb2.png",
+    "heroVideo": {
+      "mp4": "/uploads/hero-page-video-ba13dbf16a.mp4",
+      "webm": ""
+    },
+    "heroPoster": "/uploads/hero-banner-782ed52364.jpg",
+    "images": {
+      "campus": "/uploads/banner-2-31b9ba5616.jpg",
+      "welcome": "/uploads/welcome-image-cdaa4ea656.png",
+      "reception": "/uploads/admission-4d2e317222.jpg",
+      "whyUs": "/uploads/profile-50cb422b79.jpg",
+      "pedagogy": "/uploads/academic-classroom-47068449ad.jpg",
+      "values": "/uploads/mission-c9044daac1.jpg",
+      "academics": "/uploads/smart-classrooms-49eebab13e.jpg",
+      "prePrimary": "/uploads/students-1-1fd2b81b50.jpg",
+      "primary": "/uploads/students-2-c165759d2d.jpg",
+      "preparatory": "/uploads/smart-classroom-1-6661ad43a5.jpg",
+      "secondary": "/uploads/science-exhibition-1-7962bec07a.jpg",
+      "seniorSecondary": "/uploads/entrance-coaching-8241e861b0.jpg",
+      "coAcademics": "/uploads/banner-3-9eebed7ee4.jpg",
+      "sports": "/uploads/sports-a7b8976880.jpg",
+      "music": "/uploads/fine-arts-music-2348561bdc.jpg",
+      "dance": "/uploads/cultural-practice-3b450b16e7.jpg",
+      "arts": "/uploads/cultural-programme-1-9076da859f.jpg",
+      "innovation": "/uploads/it-club-ef1f564a75.jpg",
+      "facilities": "/uploads/infrastructure-7bd692c2b7.jpg",
+      "medical": "/uploads/medical-care-4621d32dbe.jpg",
+      "remedial": "/uploads/remedial-coaching-69b25220dd.jpg",
+      "transport": "/uploads/transportation-cb111af30c.jpg",
+      "parentalVisit": "/uploads/parental-visit-dd5efa65d0.jpg",
+      "hostel": "/uploads/hostel-cuisine-0e61ef85c4.jpg",
+      "boarding": "/uploads/boarding-6098605ebd.jpg",
+      "food": "/uploads/health-food-e0b70cb12e.jpg",
+      "laundry": "/uploads/laundry-ef3d323c9d.jpg",
+      "housekeeping": "/uploads/banner-4-a521d59e7e.jpg",
+      "gallery": "/uploads/banner-5-54f2970b53.jpg",
+      "admissions": "/uploads/admission-4d2e317222.jpg",
+      "fees": "/uploads/fee-details-banner-23be2805f5.webp",
+      "contact": "/uploads/banner-6-149d272c09.jpg",
+      "careers": "/uploads/banner-7-ddedd0def1.jpg"
+    }
+  },
+  "sections": [
+    {
+      "id": "why-tsg",
+      "label": "Why TSG +",
+      "title": "Why TSG",
+      "path": "/why-tsg",
+      "eyebrow": "Discover TSG",
+      "tagline": "Gurukul values, modern minds",
+      "image": "campus",
+      "description": "Why families choose Times Scholars Gurukul — a CBSE residential school in Bhubaneswar that pairs Gurukul values with modern teaching.",
+      "intro": "Times Scholars Gurukul is a CBSE residential and day-boarding school in Khandagiri, Bhubaneswar, run by the Nilachal Educational Trust. Our campus brings the discipline and warmth of the Gurukul tradition together with modern classrooms, so that knowledge, character and life skills grow side by side.",
+      "children": [
+        {
+          "slug": "why-us",
+          "title": "Why Us",
+          "image": "whyUs",
+          "summary": "A residential CBSE school where character and academics grow together.",
+          "description": "What makes Times Scholars Gurukul different — tradition, modern teaching and a complete residential experience.",
+          "intro": "At TSG, academic learning is only one part of growing up. Students live and learn in a community shaped by Gurukul values, supported by qualified teachers, round-the-clock care and a wide choice of activities.",
+          "highlights": [
+            "CBSE curriculum",
+            "Residential & day boarding",
+            "Hostels for about 1,000 students",
+            "24×7 on-campus health unit"
+          ],
+          "blocks": [
+            {
+              "heading": "Tradition with a modern outlook",
+              "text": "Daily life on campus is guided by Gurukul values — respect, self-discipline and responsibility — while classrooms use smart-class technology and discussion-led teaching."
+            },
+            {
+              "heading": "A complete residential experience",
+              "text": "Separate hostels for boys and girls across three large buildings, four meals a day, a 24-hour health unit, CCTV-monitored security, and uninterrupted electricity and purified drinking water."
+            },
+            {
+              "heading": "Room to grow beyond the classroom",
+              "text": "Sports, karate, horse riding, music, art and adventure activities give every student space to discover strengths outside academics."
+            },
+            {
+              "heading": "Results and achievements",
+              "text": "Board results, alumni destinations and institutional awards will be published here once confirmed by the school.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/",
+            "https://www.tsggurukul.com/pages/profile",
+            "https://www.tsggurukul.com/pages/hostel-and-cuisine"
+          ]
+        },
+        {
+          "slug": "our-learning-pedagogy",
+          "title": "Our Learning Pedagogy",
+          "image": "pedagogy",
+          "summary": "Discussion-led classrooms where every question is welcome.",
+          "description": "How teaching works at TSG — discussion-led classes, subject specialists, remedial support and smart classrooms.",
+          "intro": "Learning at TSG is built on conversation. Teachers encourage discussion, answer questions patiently and explain problems step by step, so that understanding — not memorisation — comes first.",
+          "highlights": [
+            "Discussion-led classes",
+            "Specialist subject leads",
+            "Remedial classes before exams",
+            "Smart classrooms"
+          ],
+          "blocks": [
+            {
+              "heading": "Student-centred classrooms",
+              "text": "Students are encouraged to ask, discuss and reason. Teachers take time to clear doubts and explain problems clearly, building confidence along with knowledge."
+            },
+            {
+              "heading": "Expert subject leadership",
+              "text": "Each subject area is led by a staff member with relevant expertise, supported by qualified, experienced teachers at both school and senior-secondary level."
+            },
+            {
+              "heading": "Support when it matters",
+              "text": "Remedial classes, usually held around examinations, give students individual attention to strengthen a subject or resolve difficulties."
+            },
+            {
+              "heading": "Technology in the classroom",
+              "text": "Smart classrooms, laboratories, a library and an IT Club extend learning beyond the textbook."
+            },
+            {
+              "heading": "Experiential and project-based learning",
+              "text": "Details of field visits, projects and experiential programmes are awaiting confirmation from the school.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/academic-classroom",
+            "https://www.tsggurukul.com/pages/remedial-coaching",
+            "https://www.tsggurukul.com/pages/infrastructure"
+          ]
+        },
+        {
+          "slug": "our-values",
+          "title": "Our Values",
+          "image": "values",
+          "summary": "Integrity, honesty, dedication and tolerance.",
+          "description": "The mission and core values of Times Scholars Gurukul.",
+          "intro": "Our mission is to be a leading name in education in Odisha, across India and beyond — nurturing each child’s social, emotional, physical and intellectual growth in a warm and creative environment.",
+          "highlights": [
+            "Integrity",
+            "Honesty",
+            "Dedication",
+            "Tolerance"
+          ],
+          "blocks": [
+            {
+              "heading": "Our mission",
+              "text": "A child-centred curriculum, activities and teaching methods help each student develop creativity, curiosity and self-awareness at their own pace, alongside strong academic foundations."
+            },
+            {
+              "heading": "Gurukul values in daily life",
+              "text": "TSG blends tradition and modernity. Gurukul values shape everyday behaviour on campus and prepare students to become independent, cultured members of society."
+            },
+            {
+              "heading": "Social responsibility",
+              "text": "Social Responsibility is part of the school’s activity programme. Specific initiatives will be described here once confirmed.",
+              "pending": true
+            },
+            {
+              "heading": "Vision statement",
+              "text": "A formal vision statement has not been published on the current website and is awaiting approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/mission",
+            "https://www.tsggurukul.com/"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "academics",
+      "label": "Academics",
+      "title": "Academics",
+      "path": "/academics",
+      "eyebrow": "CBSE Curriculum",
+      "tagline": "A journey through every learning stage",
+      "image": "academics",
+      "description": "CBSE academic programmes at Times Scholars Gurukul, from the early years to senior secondary.",
+      "intro": "TSG follows the CBSE curriculum. Admissions for the 2027–28 session are currently open for Classes VI, VII, VIII, IX and XI (Science, Commerce and Humanities).",
+      "note": "Stage groupings follow the new website structure. Exact class ranges offered at each stage are awaiting confirmation from the school.",
+      "children": [
+        {
+          "slug": "pre-primary",
+          "title": "Pre-Primary",
+          "image": "prePrimary",
+          "summary": "Joyful, play-based foundations for the youngest learners.",
+          "description": "Pre-primary education at TSG — Nursery, LKG and UKG.",
+          "intro": "The early years focus on curiosity, language, movement and play — building the confidence and habits children carry into formal schooling.",
+          "facts": [
+            [
+              "Classes",
+              "Nursery, LKG, UKG"
+            ],
+            [
+              "Age on entry (as of 1 Sept)",
+              "3 – 5 years"
+            ],
+            [
+              "Availability",
+              "Awaiting confirmation for 2027–28"
+            ]
+          ],
+          "highlights": [
+            "Play-based learning",
+            "Early language & numeracy",
+            "Creativity and movement",
+            "Social and emotional growth"
+          ],
+          "blocks": [
+            {
+              "heading": "Learning objectives",
+              "text": "Detailed learning objectives for the Foundational Stage are awaiting school approval.",
+              "pending": true
+            },
+            {
+              "heading": "Teaching methodology",
+              "text": "Play-based and activity-led methods; programme specifics are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/instructions-for-admission"
+          ]
+        },
+        {
+          "slug": "primary-school",
+          "title": "Primary School",
+          "image": "primary",
+          "summary": "Strong foundations in reading, numbers and enquiry.",
+          "description": "Primary school programme at TSG — Classes I to V.",
+          "intro": "Primary classes build secure foundations in language, mathematics and environmental studies, while nurturing curiosity and good habits.",
+          "facts": [
+            [
+              "Classes",
+              "I – V"
+            ],
+            [
+              "Age on entry (as of 1 Sept)",
+              "6 – 10 years"
+            ],
+            [
+              "Availability",
+              "Awaiting confirmation for 2027–28"
+            ]
+          ],
+          "highlights": [
+            "Literacy & numeracy",
+            "Curiosity-led enquiry",
+            "Arts, music and sport",
+            "Holistic development"
+          ],
+          "blocks": [
+            {
+              "heading": "Classroom approach",
+              "text": "Discussion-led lessons where children are encouraged to ask questions and explain their thinking."
+            },
+            {
+              "heading": "Programme details",
+              "text": "Subject list, assessment pattern and timetable are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/instructions-for-admission",
+            "https://www.tsggurukul.com/pages/academic-classroom"
+          ]
+        },
+        {
+          "slug": "preparatory-school",
+          "title": "Preparatory School",
+          "image": "preparatory",
+          "summary": "Conceptual learning and independent thinking.",
+          "description": "Preparatory school at TSG — Classes VI to VIII. Admissions open for 2027–28.",
+          "intro": "The middle years move from knowing to understanding — students learn to reason, connect ideas and work independently, preparing for the rigour of secondary school.",
+          "facts": [
+            [
+              "Classes",
+              "VI – VIII"
+            ],
+            [
+              "Age on entry (as of 1 Sept)",
+              "11 – 13 years"
+            ],
+            [
+              "Admissions 2027–28",
+              "Open for Classes VI, VII and VIII"
+            ]
+          ],
+          "highlights": [
+            "Conceptual understanding",
+            "Independent thinking",
+            "Laboratory exposure",
+            "Residential life skills"
+          ],
+          "blocks": [
+            {
+              "heading": "Teaching methodology",
+              "text": "Specialist teachers lead each subject, encouraging discussion and step-by-step problem solving."
+            },
+            {
+              "heading": "Academic support",
+              "text": "Remedial classes around examinations give individual attention where students need it most."
+            },
+            {
+              "heading": "Subjects and assessment",
+              "text": "Detailed subject offerings and assessment structure are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/",
+            "https://www.tsggurukul.com/pages/academic-classroom",
+            "https://www.tsggurukul.com/pages/remedial-coaching"
+          ]
+        },
+        {
+          "slug": "secondary-school",
+          "title": "Secondary School",
+          "image": "secondary",
+          "summary": "Subject depth, analytical skills and board readiness.",
+          "description": "Secondary school at TSG — Classes IX and X (CBSE).",
+          "intro": "Secondary classes build subject depth and analytical skill, with focused guidance as students prepare for the CBSE Class X board examinations.",
+          "facts": [
+            [
+              "Classes",
+              "IX – X"
+            ],
+            [
+              "Age on entry (as of 1 Sept)",
+              "14 – 15 years"
+            ],
+            [
+              "Admissions 2027–28",
+              "Open for Class IX"
+            ]
+          ],
+          "highlights": [
+            "CBSE board preparation",
+            "Analytical skills",
+            "Smart classrooms & labs",
+            "Student guidance"
+          ],
+          "blocks": [
+            {
+              "heading": "Learning in depth",
+              "text": "Discussion-based teaching, laboratory work and smart-class resources help students master concepts rather than memorise them."
+            },
+            {
+              "heading": "Examinations and support",
+              "text": "Regular examinations and remedial sessions keep progress on track."
+            },
+            {
+              "heading": "Board results",
+              "text": "Recent CBSE Class X results will be published once verified by the school.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/",
+            "https://www.tsggurukul.com/pages/exam",
+            "https://www.tsggurukul.com/pages/remedial-coaching"
+          ]
+        },
+        {
+          "slug": "senior-secondary-school",
+          "title": "Senior Secondary School",
+          "image": "seniorSecondary",
+          "summary": "Science, Commerce and Humanities with entrance guidance.",
+          "description": "Senior secondary at TSG — Classes XI and XII in Science, Commerce and Humanities, with entrance coaching.",
+          "intro": "In Classes XI and XII, students choose a stream and prepare for higher education, supported by entrance coaching and guidance on next steps.",
+          "facts": [
+            [
+              "Classes",
+              "XI – XII"
+            ],
+            [
+              "Age on entry (as of 1 Sept)",
+              "16 – 17 years"
+            ],
+            [
+              "Streams",
+              "Science, Commerce, Humanities"
+            ],
+            [
+              "Admissions 2027–28",
+              "Open for Class XI"
+            ]
+          ],
+          "highlights": [
+            "Three academic streams",
+            "Entrance coaching",
+            "Higher studies guidance",
+            "Experienced faculty"
+          ],
+          "blocks": [
+            {
+              "heading": "Choose your stream",
+              "text": "Science, Commerce and Humanities streams are offered at the Class XI entry point."
+            },
+            {
+              "heading": "Entrance coaching",
+              "text": "Entrance coaching is offered alongside the academic programme to help students prepare for competitive examinations."
+            },
+            {
+              "heading": "Entrance exams covered",
+              "text": "The specific entrance examinations and coaching schedule are awaiting school approval.",
+              "pending": true
+            },
+            {
+              "heading": "Subject combinations",
+              "text": "Elective combinations within each stream are awaiting school approval.",
+              "pending": true
+            },
+            {
+              "heading": "Higher studies & career guidance",
+              "text": "The school supports students with guidance on higher studies; programme details are awaiting approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/",
+            "https://www.tsggurukul.com/pages/entrance-coaching",
+            "https://www.tsggurukul.com/pages/higher-studie"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "co-academics",
+      "label": "Co-Academics",
+      "title": "Co-Academics",
+      "path": "/co-academics",
+      "eyebrow": "Beyond the Classroom",
+      "tagline": "Talent, rhythm, creativity and play",
+      "image": "coAcademics",
+      "description": "Sports, music, dance, arts and technology clubs at Times Scholars Gurukul.",
+      "intro": "Co-academic life at TSG is designed for the whole child. From the karate mat and the football field to the music room and the IT Club, every student finds a place to explore and excel.",
+      "children": [
+        {
+          "slug": "sports",
+          "title": "Sports",
+          "image": "sports",
+          "summary": "Karate champions and inter-school teams.",
+          "description": "Sports at TSG — karate, football, basketball, volleyball, cricket, chess, badminton, horse riding and more.",
+          "intro": "Sport builds discipline, teamwork and resilience. TSG students compete in events across India, and karate is a particular point of pride.",
+          "highlights": [
+            "Karate",
+            "Football",
+            "Basketball",
+            "Volleyball",
+            "Cricket",
+            "Chess",
+            "Badminton",
+            "Horse riding"
+          ],
+          "blocks": [
+            {
+              "heading": "Karate & martial arts",
+              "text": "Under an experienced trainer, TSG karate students have won medals and certificates at national and international competitions."
+            },
+            {
+              "heading": "Team and inter-school sport",
+              "text": "Students take part in inter-school competitions in football, basketball, volleyball, cricket, chess and badminton."
+            },
+            {
+              "heading": "Health Club",
+              "text": "A well-equipped gymnasium is available to residential students, alongside indoor games."
+            },
+            {
+              "heading": "Adventure activities",
+              "text": "Horse riding and adventure activities are part of the extracurricular offering."
+            },
+            {
+              "heading": "Facilities and coaching staff",
+              "text": "Details of playgrounds, courts and coaches are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/sports",
+            "https://www.tsggurukul.com/pages/activities",
+            "https://www.tsggurukul.com/pages/profile"
+          ]
+        },
+        {
+          "slug": "music",
+          "title": "Music",
+          "image": "music",
+          "summary": "Folk, light and classical — tabla to flute.",
+          "description": "Music education at TSG — vocal and instrumental training in folk, light and classical styles.",
+          "intro": "Experienced teachers introduce students to melody and rhythm, building appreciation as well as performance skills.",
+          "highlights": [
+            "Folk",
+            "Light music",
+            "Classical",
+            "Tabla",
+            "Drums",
+            "Harmonium",
+            "Flute"
+          ],
+          "blocks": [
+            {
+              "heading": "Vocal and instrumental training",
+              "text": "Students learn folk, light and classical music and can train on instruments including tabla, drum, harmonium and flute."
+            },
+            {
+              "heading": "Dedicated music rooms",
+              "text": "Music rooms on campus give students space to practise."
+            },
+            {
+              "heading": "Performances",
+              "text": "Annual concerts and performance calendars are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/cultural-practice",
+            "https://www.tsggurukul.com/pages/activities"
+          ]
+        },
+        {
+          "slug": "dance",
+          "title": "Dance",
+          "image": "dance",
+          "summary": "Indian and Western forms with qualified instructors.",
+          "description": "Dance training at TSG — Indian and Western dance forms with qualified instructors.",
+          "intro": "Students with an interest in dance receive training in a range of forms from qualified Indian and Western instructors.",
+          "highlights": [
+            "Indian dance forms",
+            "Western dance forms",
+            "Dance rooms",
+            "Cultural programmes"
+          ],
+          "blocks": [
+            {
+              "heading": "Training",
+              "text": "Basic training in various dance forms helps students build rhythm, expression and confidence."
+            },
+            {
+              "heading": "Togetherness and celebration",
+              "text": "Cultural practice brings children together in harmony and celebration, helping them grow into global citizens."
+            },
+            {
+              "heading": "Specific dance forms taught",
+              "text": "The list of classical and contemporary forms offered is awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/cultural-practice",
+            "https://www.tsggurukul.com/pages/activities"
+          ]
+        },
+        {
+          "slug": "arts",
+          "title": "Arts",
+          "image": "arts",
+          "summary": "Creative expression that shapes personality.",
+          "description": "Fine arts at TSG — creative training that supports every child’s growth.",
+          "intro": "The Fine Arts programme supports each child’s all-round growth, using creative training to build imagination, patience and self-expression.",
+          "highlights": [
+            "Fine arts",
+            "Creative expression",
+            "Holistic growth"
+          ],
+          "blocks": [
+            {
+              "heading": "Fine arts programme",
+              "text": "Art is part of TSG’s activity programme alongside music, sports and cultural practices."
+            },
+            {
+              "heading": "Drawing, painting and crafts",
+              "text": "Specific media, studio facilities and exhibitions are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/fine-arts-music",
+            "https://www.tsggurukul.com/pages/profile"
+          ]
+        },
+        {
+          "slug": "innovation-ai-labs",
+          "title": "Innovation & AI Labs",
+          "image": "innovation",
+          "summary": "IT Club, laboratories and smart classrooms.",
+          "description": "Technology and innovation at TSG — IT Club, laboratories, library and smart classrooms.",
+          "intro": "TSG’s infrastructure includes laboratories, a library, smart classrooms and an IT Club, giving students hands-on exposure to science and technology.",
+          "highlights": [
+            "IT Club",
+            "Laboratories",
+            "Smart classrooms",
+            "Library"
+          ],
+          "blocks": [
+            {
+              "heading": "IT Club",
+              "text": "The IT Club gives students a space to explore computing and technology."
+            },
+            {
+              "heading": "Laboratories",
+              "text": "Laboratories support practical, experiment-based learning."
+            },
+            {
+              "heading": "Robotics & Artificial Intelligence",
+              "text": "A dedicated robotics or AI lab has not been confirmed. This section will only describe such facilities once verified by the school.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/infrastructure",
+            "https://www.tsggurukul.com/pages/it-club",
+            "https://www.tsggurukul.com/pages/lab"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "facilities",
+      "label": "Facilities",
+      "title": "Facilities",
+      "path": "/facilities",
+      "eyebrow": "Student Support",
+      "tagline": "Supporting everyday student life",
+      "image": "facilities",
+      "description": "Medical care, remedial coaching, transport and parental visits at Times Scholars Gurukul.",
+      "intro": "Care and safety underpin everything at TSG — from a 24-hour health unit and supervised school buses to academic support and clear arrangements for family visits.",
+      "children": [
+        {
+          "slug": "medical-care",
+          "title": "Medical Care",
+          "image": "medical",
+          "summary": "24×7 health unit with a doctor and trained nurses.",
+          "description": "Medical care at TSG — an on-campus health unit staffed by a doctor and GNM-trained nurses, 24×7.",
+          "intro": "An on-campus health unit looks after the health needs of boarders around the clock.",
+          "facts": [
+            [
+              "Availability",
+              "24 hours, 7 days a week"
+            ],
+            [
+              "Staff",
+              "One doctor and two GNM-trained nurses"
+            ]
+          ],
+          "highlights": [
+            "24×7 health unit",
+            "Resident doctor",
+            "GNM-trained nurses",
+            "CCTV-monitored campus"
+          ],
+          "blocks": [
+            {
+              "heading": "Care on campus",
+              "text": "The health unit is staffed by a doctor and two GNM-trained nurses and is open day and night for hostel boarders."
+            },
+            {
+              "heading": "Hospital tie-ups and emergency protocol",
+              "text": "Referral hospitals and emergency procedures are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/medical-care"
+          ]
+        },
+        {
+          "slug": "remedial-coaching",
+          "title": "Remedial Coaching",
+          "image": "remedial",
+          "summary": "Individual attention to close learning gaps.",
+          "description": "Remedial coaching at TSG — individual attention and doubt-clearing sessions, especially around exams.",
+          "intro": "Remedial classes are held from time to time to help students strengthen a subject and resolve doubts.",
+          "highlights": [
+            "Individual attention",
+            "Doubt-clearing",
+            "Exam-time sessions"
+          ],
+          "blocks": [
+            {
+              "heading": "How it works",
+              "text": "Teachers give each student individual attention, encouraging them to ask questions and work through difficulties."
+            },
+            {
+              "heading": "When it happens",
+              "text": "Sessions are usually scheduled around examination periods."
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/remedial-coaching"
+          ]
+        },
+        {
+          "slug": "transportation",
+          "title": "Transportation",
+          "image": "transport",
+          "summary": "School buses within ~20 km of Bhubaneswar.",
+          "description": "School transport at TSG — school-run buses with on-board caretakers, covering about 20 km around Bhubaneswar.",
+          "intro": "TSG operates its own buses for day scholars, with a caretaker on every bus.",
+          "facts": [
+            [
+              "Coverage",
+              "Within about 20 km of Bhubaneswar city"
+            ],
+            [
+              "Supervision",
+              "A caretaker on every bus"
+            ]
+          ],
+          "highlights": [
+            "School-owned buses",
+            "On-board caretakers",
+            "~20 km coverage"
+          ],
+          "blocks": [
+            {
+              "heading": "Safe journeys",
+              "text": "Every bus has a caretaker who looks after students’ safety throughout the trip."
+            },
+            {
+              "heading": "Routes and fees",
+              "text": "Route maps, pick-up points and transport fees are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/transportation"
+          ]
+        },
+        {
+          "slug": "parental-visit",
+          "title": "Parental Visit",
+          "image": "parentalVisit",
+          "summary": "Planned visits, shared meals and airport pickup.",
+          "description": "Parental visit policy at TSG — visits with prior approval, meals with your child and airport pickup on request.",
+          "intro": "Families are welcome to visit boarders on campus with the principal’s prior approval.",
+          "highlights": [
+            "Prior approval from the principal",
+            "Meals in the school cafeteria",
+            "Airport pickup on request"
+          ],
+          "blocks": [
+            {
+              "heading": "Planning a visit",
+              "text": "Parents may visit their children on campus after obtaining the principal’s approval in advance."
+            },
+            {
+              "heading": "Time together",
+              "text": "Visiting parents may share a meal with their child in the school cafeteria."
+            },
+            {
+              "heading": "Travelling from afar",
+              "text": "Airport pickup can be arranged for parents who request it."
+            },
+            {
+              "heading": "Visiting days and hours",
+              "text": "Specific visiting days and timings are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/parental-visit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hostel-cuisine",
+      "label": "Hostel & Cuisine",
+      "title": "Hostel & Cuisine",
+      "path": "/hostel-cuisine",
+      "eyebrow": "Residential Life",
+      "tagline": "A home away from home",
+      "image": "hostel",
+      "description": "Boarding, food, laundry and housekeeping at Times Scholars Gurukul.",
+      "intro": "TSG is a residential school at heart. Separate hostels for boys and girls, wholesome meals four times a day and a safe, well-kept campus make boarding life comfortable and secure.",
+      "children": [
+        {
+          "slug": "boarding-options",
+          "title": "Boarding Options",
+          "image": "boarding",
+          "summary": "Separate boys’ and girls’ hostels for ~1,000 students.",
+          "description": "Boarding at TSG — separate hostels for boys and girls in three large buildings, plus day boarding.",
+          "intro": "Three large buildings house separate hostels for boys and girls, with capacity for about 1,000 students.",
+          "facts": [
+            [
+              "Hostels",
+              "Separate for boys and girls"
+            ],
+            [
+              "Buildings",
+              "Three large hostel buildings"
+            ],
+            [
+              "Capacity",
+              "About 1,000 students"
+            ],
+            [
+              "Options",
+              "Full boarding and day boarding"
+            ]
+          ],
+          "highlights": [
+            "Separate boys’ & girls’ hostels",
+            "Day boarding available",
+            "24-hour electricity",
+            "CCTV & security"
+          ],
+          "blocks": [
+            {
+              "heading": "Safe and secure",
+              "text": "The campus has round-the-clock electricity, CCTV surveillance and security staff."
+            },
+            {
+              "heading": "Room types and wardens",
+              "text": "Room configurations, warden arrangements and boarding fees are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/hostel-and-cuisine",
+            "https://www.tsggurukul.com/"
+          ]
+        },
+        {
+          "slug": "health-food",
+          "title": "Health & Food",
+          "image": "food",
+          "summary": "Four meals a day, veg and non-veg.",
+          "description": "Food at TSG — four varied meals a day, vegetarian and non-vegetarian, with 24-hour RO drinking water.",
+          "intro": "Students are served four meals a day — breakfast, snacks, lunch and dinner — with both vegetarian and non-vegetarian options.",
+          "facts": [
+            [
+              "Meals",
+              "Breakfast, snacks, lunch and dinner"
+            ],
+            [
+              "Choice",
+              "Vegetarian and non-vegetarian"
+            ],
+            [
+              "Drinking water",
+              "24-hour RO-purified supply (2,000-litre plant)"
+            ]
+          ],
+          "highlights": [
+            "Four meals daily",
+            "Varied menu",
+            "Low-fat lunch & dinner",
+            "RO drinking water"
+          ],
+          "blocks": [
+            {
+              "heading": "Balanced, varied menus",
+              "text": "Menus change through the week, and lunch and dinner are prepared to be low in fat."
+            },
+            {
+              "heading": "Clean drinking water",
+              "text": "A 2,000-litre RO purification plant provides drinking water around the clock."
+            },
+            {
+              "heading": "Sample weekly menu",
+              "text": "A sample menu and kitchen hygiene practices are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/hostel-and-cuisine"
+          ]
+        },
+        {
+          "slug": "laundry",
+          "title": "Laundry",
+          "image": "laundry",
+          "summary": "Free on-campus laundry with automatic machines.",
+          "description": "Laundry at TSG — free on-campus washing and ironing for boarders.",
+          "intro": "Boarders’ clothes are washed and ironed free of charge at the campus washing unit.",
+          "highlights": [
+            "Free of charge",
+            "Automatic washing & ironing",
+            "Professional dhobis"
+          ],
+          "blocks": [
+            {
+              "heading": "How it works",
+              "text": "An automatic system washes, spins and irons clothes, operated by professional launderers (dhobis) on campus."
+            },
+            {
+              "heading": "Uniform policy and schedule",
+              "text": "Uniform laundering rules and collection schedules are awaiting school approval.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/laundry"
+          ]
+        },
+        {
+          "slug": "housekeeping",
+          "title": "Housekeeping",
+          "image": "housekeeping",
+          "summary": "A clean, safe and well-maintained campus.",
+          "description": "Housekeeping and hostel care at TSG.",
+          "intro": "A clean, well-maintained campus is essential to residential life at TSG.",
+          "highlights": [
+            "24-hour electricity",
+            "CCTV surveillance",
+            "Campus security"
+          ],
+          "blocks": [
+            {
+              "heading": "Campus safety",
+              "text": "Round-the-clock electricity, CCTV surveillance and security staff keep the campus safe."
+            },
+            {
+              "heading": "Cleaning and maintenance routines",
+              "text": "Housekeeping schedules and staffing are not described on the current website and are awaiting school approval.",
+              "pending": true
+            },
+            {
+              "heading": "Hostel rules",
+              "text": "The school publishes campus rules for hostel residents; the approved version will be summarised here.",
+              "pending": true
+            }
+          ],
+          "sources": [
+            "https://www.tsggurukul.com/pages/house-keeping",
+            "https://www.tsggurukul.com/pages/campus-rule-of-hostel",
+            "https://www.tsggurukul.com/pages/hostel-and-cuisine"
+          ]
+        }
+      ]
+    }
+  ],
+  "gallery": {
+    "categories": [
+      {
+        "id": "campus",
+        "label": "School Campus"
+      },
+      {
+        "id": "academic",
+        "label": "Academic Life"
+      },
+      {
+        "id": "sports",
+        "label": "Sports"
+      },
+      {
+        "id": "cultural",
+        "label": "Cultural Events"
+      },
+      {
+        "id": "student-life",
+        "label": "Student Life"
+      },
+      {
+        "id": "hostel",
+        "label": "Hostel & Boarding"
+      },
+      {
+        "id": "celebrations",
+        "label": "School Celebrations"
+      }
+    ],
+    "items": [
+      {
+        "id": "tsg-1",
+        "category": "hostel",
+        "src": "/uploads/hostel-cuisine-0e61ef85c4.jpg",
+        "alt": "Hostel & dining at Times Scholars Gurukul",
+        "caption": "Hostel & dining"
+      },
+      {
+        "id": "tsg-2",
+        "category": "hostel",
+        "src": "/uploads/boarding-6098605ebd.jpg",
+        "alt": "Boarding at Times Scholars Gurukul",
+        "caption": "Boarding"
+      },
+      {
+        "id": "tsg-3",
+        "category": "hostel",
+        "src": "/uploads/health-food-e0b70cb12e.jpg",
+        "alt": "Dining at Times Scholars Gurukul",
+        "caption": "Dining"
+      },
+      {
+        "id": "tsg-4",
+        "category": "hostel",
+        "src": "/uploads/laundry-ef3d323c9d.jpg",
+        "alt": "Laundry at Times Scholars Gurukul",
+        "caption": "Laundry"
+      },
+      {
+        "id": "tsg-5",
+        "category": "academic",
+        "src": "/uploads/science-exhibition-1-7962bec07a.jpg",
+        "alt": "Science exhibition at Times Scholars Gurukul",
+        "caption": "Science exhibition"
+      },
+      {
+        "id": "tsg-6",
+        "category": "academic",
+        "src": "/uploads/science-exhibition-2-beab7c3d2b.jpg",
+        "alt": "Science exhibition at Times Scholars Gurukul",
+        "caption": "Science exhibition"
+      },
+      {
+        "id": "tsg-7",
+        "category": "academic",
+        "src": "/uploads/science-exhibition-3-ee21318882.jpg",
+        "alt": "Science exhibition at Times Scholars Gurukul",
+        "caption": "Science exhibition"
+      },
+      {
+        "id": "tsg-8",
+        "category": "academic",
+        "src": "/uploads/science-exhibition-4-a62988df8e.jpg",
+        "alt": "Science exhibition at Times Scholars Gurukul",
+        "caption": "Science exhibition"
+      },
+      {
+        "id": "tsg-9",
+        "category": "academic",
+        "src": "/uploads/smart-classroom-1-6661ad43a5.jpg",
+        "alt": "Smart classroom at Times Scholars Gurukul",
+        "caption": "Smart classroom"
+      },
+      {
+        "id": "tsg-10",
+        "category": "academic",
+        "src": "/uploads/smart-classroom-2-c4dfab9e5c.jpg",
+        "alt": "Smart classroom at Times Scholars Gurukul",
+        "caption": "Smart classroom"
+      },
+      {
+        "id": "tsg-11",
+        "category": "academic",
+        "src": "/uploads/smart-classroom-3-880f89ecb2.jpg",
+        "alt": "Smart classroom at Times Scholars Gurukul",
+        "caption": "Smart classroom"
+      },
+      {
+        "id": "tsg-12",
+        "category": "academic",
+        "src": "/uploads/smart-classroom-4-8e66bf88e6.jpg",
+        "alt": "Smart classroom at Times Scholars Gurukul",
+        "caption": "Smart classroom"
+      },
+      {
+        "id": "tsg-13",
+        "category": "sports",
+        "src": "/uploads/gym-1-9a39688869.jpg",
+        "alt": "Gym at Times Scholars Gurukul",
+        "caption": "Gym"
+      },
+      {
+        "id": "tsg-14",
+        "category": "sports",
+        "src": "/uploads/gym-2-859cf0ffcd.jpg",
+        "alt": "Gym at Times Scholars Gurukul",
+        "caption": "Gym"
+      },
+      {
+        "id": "tsg-15",
+        "category": "sports",
+        "src": "/uploads/gym-3-c340f914d2.jpg",
+        "alt": "Gym at Times Scholars Gurukul",
+        "caption": "Gym"
+      },
+      {
+        "id": "tsg-16",
+        "category": "sports",
+        "src": "/uploads/gym-4-ccc75e8d19.jpg",
+        "alt": "Gym at Times Scholars Gurukul",
+        "caption": "Gym"
+      },
+      {
+        "id": "tsg-17",
+        "category": "student-life",
+        "src": "/uploads/students-1-1fd2b81b50.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-18",
+        "category": "student-life",
+        "src": "/uploads/students-2-c165759d2d.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-19",
+        "category": "student-life",
+        "src": "/uploads/students-3-e6dbf6bc80.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-20",
+        "category": "student-life",
+        "src": "/uploads/students-4-b3aee0d82a.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-21",
+        "category": "student-life",
+        "src": "/uploads/students-5-99f7884656.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-22",
+        "category": "student-life",
+        "src": "/uploads/students-6-8b9d8ad7e4.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-23",
+        "category": "student-life",
+        "src": "/uploads/students-7-5fe42c86b3.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-24",
+        "category": "student-life",
+        "src": "/uploads/students-8-288967b325.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-25",
+        "category": "student-life",
+        "src": "/uploads/students-9-1f7d9d7cdf.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-26",
+        "category": "student-life",
+        "src": "/uploads/students-10-f8be42a1e9.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-27",
+        "category": "student-life",
+        "src": "/uploads/students-11-f6da4e5bf7.jpg",
+        "alt": "Students at Times Scholars Gurukul",
+        "caption": "Students"
+      },
+      {
+        "id": "tsg-28",
+        "category": "sports",
+        "src": "/uploads/games-1-46de95df57.jpg",
+        "alt": "Games at Times Scholars Gurukul",
+        "caption": "Games"
+      },
+      {
+        "id": "tsg-29",
+        "category": "sports",
+        "src": "/uploads/games-2-aa1e11d984.jpg",
+        "alt": "Games at Times Scholars Gurukul",
+        "caption": "Games"
+      },
+      {
+        "id": "tsg-30",
+        "category": "sports",
+        "src": "/uploads/games-3-d23b621414.jpg",
+        "alt": "Games at Times Scholars Gurukul",
+        "caption": "Games"
+      },
+      {
+        "id": "tsg-31",
+        "category": "sports",
+        "src": "/uploads/games-4-df9ff1fce5.jpg",
+        "alt": "Games at Times Scholars Gurukul",
+        "caption": "Games"
+      },
+      {
+        "id": "tsg-32",
+        "category": "campus",
+        "src": "/uploads/campus-1-258d76be25.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-33",
+        "category": "campus",
+        "src": "/uploads/campus-2-a2a0f91caf.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-34",
+        "category": "campus",
+        "src": "/uploads/campus-3-f6936d88d0.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-35",
+        "category": "campus",
+        "src": "/uploads/campus-4-4ce9d4f6a3.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-36",
+        "category": "campus",
+        "src": "/uploads/campus-5-8eeb78a02f.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-37",
+        "category": "campus",
+        "src": "/uploads/campus-6-5fad4a8b53.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-38",
+        "category": "campus",
+        "src": "/uploads/campus-7-8115e707f5.jpg",
+        "alt": "Campus at Times Scholars Gurukul",
+        "caption": "Campus"
+      },
+      {
+        "id": "tsg-39",
+        "category": "cultural",
+        "src": "/uploads/cultural-programme-1-9076da859f.jpg",
+        "alt": "Cultural programme at Times Scholars Gurukul",
+        "caption": "Cultural programme"
+      },
+      {
+        "id": "tsg-40",
+        "category": "cultural",
+        "src": "/uploads/cultural-programme-2-cb6f6f1a0d.jpg",
+        "alt": "Cultural programme at Times Scholars Gurukul",
+        "caption": "Cultural programme"
+      },
+      {
+        "id": "tsg-41",
+        "category": "cultural",
+        "src": "/uploads/cultural-programme-3-f95ec5ba12.jpg",
+        "alt": "Cultural programme at Times Scholars Gurukul",
+        "caption": "Cultural programme"
+      },
+      {
+        "id": "tsg-42",
+        "category": "cultural",
+        "src": "/uploads/cultural-programme-4-30b4dab4ba.jpg",
+        "alt": "Cultural programme at Times Scholars Gurukul",
+        "caption": "Cultural programme"
+      },
+      {
+        "id": "tsg-43",
+        "category": "cultural",
+        "src": "/uploads/cultural-programme-5-0a10baeb8c.jpg",
+        "alt": "Cultural programme at Times Scholars Gurukul",
+        "caption": "Cultural programme"
+      },
+      {
+        "id": "tsg-44",
+        "category": "cultural",
+        "src": "/uploads/cultural-programme-6-e176849542.jpg",
+        "alt": "Cultural programme at Times Scholars Gurukul",
+        "caption": "Cultural programme"
+      },
+      {
+        "id": "tsg-45",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-1-ef92eda67a.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-46",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-2-ed6f193f8e.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-47",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-3-447dc141a9.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-48",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-4-e667dda2f7.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-49",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-5-2404fc621e.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-50",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-6-6692310d67.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-51",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-7-c3709ce985.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      },
+      {
+        "id": "tsg-52",
+        "category": "sports",
+        "src": "/uploads/kabaddi-champions-8-c5d7f5d3c1.jpg",
+        "alt": "Kabaddi champions at Times Scholars Gurukul",
+        "caption": "Kabaddi champions"
+      }
+    ]
+  },
+  "admissions": {
+    "steps": [
+      {
+        "title": "Register online",
+        "text": "Complete the online registration form and upload the required documents."
+      },
+      {
+        "title": "Pay the registration fee",
+        "text": "Pay the online registration fee (₹1,000 as listed on the current website)."
+      },
+      {
+        "title": "Note your Enquiry Number",
+        "text": "A confirmation email carries your Enquiry Number — quote it in all future correspondence."
+      },
+      {
+        "title": "Interview / assessment",
+        "text": "The school will call to schedule an interview and/or assessment test for your child."
+      },
+      {
+        "title": "Attend with your child",
+        "text": "Attend the interview and/or test together at the scheduled time."
+      },
+      {
+        "title": "Admission decision",
+        "text": "The school will contact you if your child is offered a place."
+      }
+    ],
+    "ages": [
+      [
+        "Nursery",
+        "3"
+      ],
+      [
+        "LKG",
+        "4"
+      ],
+      [
+        "UKG",
+        "5"
+      ],
+      [
+        "Class I",
+        "6"
+      ],
+      [
+        "Class II",
+        "7"
+      ],
+      [
+        "Class III",
+        "8"
+      ],
+      [
+        "Class IV",
+        "9"
+      ],
+      [
+        "Class V",
+        "10"
+      ],
+      [
+        "Class VI",
+        "11"
+      ],
+      [
+        "Class VII",
+        "12"
+      ],
+      [
+        "Class VIII",
+        "13"
+      ],
+      [
+        "Class IX",
+        "14"
+      ],
+      [
+        "Class X",
+        "15"
+      ],
+      [
+        "Class XI",
+        "16"
+      ],
+      [
+        "Class XII",
+        "17"
+      ]
+    ],
+    "criteria": [
+      {
+        "title": "Merit and commitment",
+        "text": "Applicants should show merit or the potential for it, a commitment to study, willingness to work hard and readiness to take part in activities and residential life."
+      },
+      {
+        "title": "Entrance test",
+        "text": "Covers English, Mathematics, Science and Humanities, with an emphasis on reasoning, critical thinking and general aptitude rather than memorised facts."
+      },
+      {
+        "title": "Interview",
+        "text": "Applicants introduce themselves, talk about their application and share something they are proud of or interested in."
+      }
+    ],
+    "documents": [
+      "Aadhaar cards of the student and parents / local guardian",
+      "Three recent passport-size photographs of the student and two of the parents / guardian (on photo paper)",
+      "Latest school report card(s)",
+      "Original Transfer Certificate",
+      "Birth Certificate",
+      "Caste Certificate (if applicable)",
+      "U-DISE number and PEN (Permanent Education Number)",
+      "Complete vaccination and immunisation record (Foundational Stage)"
+    ],
+    "faqs": [
+      {
+        "q": "Which classes are open for admission?",
+        "a": "For the 2027–28 session, admissions are open for Classes VI, VII, VIII, IX and XI (Science, Commerce or Humanities)."
+      },
+      {
+        "q": "How do I apply?",
+        "a": "Register online through the official registration link, upload the required documents and pay the registration fee. The school will then contact you to schedule an interview and/or assessment."
+      },
+      {
+        "q": "What does the entrance test cover?",
+        "a": "English, Mathematics, Science and Humanities, with a focus on reasoning, critical thinking and aptitude."
+      },
+      {
+        "q": "Is day boarding available?",
+        "a": "Yes. TSG offers both full residential boarding and day boarding. School buses serve areas within about 20 km of Bhubaneswar."
+      },
+      {
+        "q": "Does an offer from TSG Bhubaneswar apply to other NET schools?",
+        "a": "No. An offer from TSG Gurukul Bhubaneswar does not guarantee admission to any other Nilachal Educational Trust school."
+      },
+      {
+        "q": "Where can I find fee details?",
+        "a": "Fee details are published on the school’s official fee page. Fees are not reproduced here until approved for the new website."
+      }
+    ],
+    "classOptions": [
+      "Class VI",
+      "Class VII",
+      "Class VIII",
+      "Class IX",
+      "Class XI – Science",
+      "Class XI – Commerce",
+      "Class XI – Humanities",
+      "Other / not sure"
+    ],
+    "enquiry": {
+      "notifyEnabled": true,
+      "notifyEmails": [
+        "admissions@netgurukul.in"
+      ],
+      "confirmParent": true,
+      "confirmMessage": "Thank you for your interest in Times Scholars Gurukul. Our admissions team has received your enquiry and will contact you shortly. Please keep your reference number for any future correspondence."
+    }
+  },
+  "updatedAt": "2026-12-08T07:01:54.814Z"
+}

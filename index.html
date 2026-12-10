@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#244B39" />
+    <title>Times Scholars Gurukul | CBSE Residential School, Bhubaneswar</title>
+    <meta
+      name="description"
+      content="Times Scholars Gurukul (TSG) is a CBSE residential and day-boarding school in Khandagiri, Bhubaneswar, combining Gurukul values with modern learning."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Times Scholars Gurukul" />
+    <meta property="og:title" content="Times Scholars Gurukul" />
+    <meta
+      property="og:description"
+      content="A CBSE residential school in Bhubaneswar blending Gurukul values with modern education."
+    />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Structured data uses only details verified from tsggurukul.com (see CONTENT_SOURCES.md) -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "School",
+        "name": "Times Scholars Gurukul",
+        "alternateName": "TSG Gurukul",
+        "url": "https://www.tsggurukul.com",
+        "email": "info@netgurukul.in",
+        "telephone": ["+91-9438782020", "+91-8249316216", "+91-9040090653"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "444, Gothapatana, Malipada, Khandagiri",
+          "addressLocality": "Bhubaneswar",
+          "addressRegion": "Odisha",
+          "postalCode": "751003",
+          "addressCountry": "IN"
+        },
+        "parentOrganization": { "@type": "Organization", "name": "Nilachal Educational Trust" },
+        "sameAs": [
+          "https://www.facebook.com/tsggurukulbbsr",
+          "https://www.instagram.com/tsggurukul",
+          "https://www.youtube.com/@tsggurukul1215",
+          "https://www.linkedin.com/in/timesgurukulbbsr"
+        ]
+      }
+    </script>
+    <!-- Splash: show the splash background immediately (before the JS loads) so there is no white flash -->
+    <style>
+      html.splash-pending,
+      html.splash-pending body { overflow: hidden; }
+      html.splash-pending body::before {
+        content: ''; position: fixed; inset: 0; z-index: 10000;
+        background: radial-gradient(circle at 50% 38%, #fff 0%, #fff6fb 45%, #eef4ff 100%);
+      }
+    </style>
+    <script>
+      (function () {
+        try {
+          // splash plays on every page load / refresh, except the admin panel
+          if (location.pathname.indexOf('/admin') !== 0) {
+            document.documentElement.classList.add('splash-pending');
+            for (var i = 1; i <= 8; i++) {
+              var l = document.createElement('link');
+              l.rel = 'preload'; l.as = 'image'; l.href = '/splash/layer-' + i + '.png';
+              document.head.appendChild(l);
+            }
+            // safety net: never leave the cover up if the app fails to load
+            setTimeout(function () { document.documentElement.classList.remove('splash-pending'); }, 8000);
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <noscript>Please enable JavaScript to view the Times Scholars Gurukul website.</noscript>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>

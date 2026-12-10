@@ -1,0 +1,212 @@
+/* ===== Admin › Reminders ===== */
+.rem .sr-only,
+.rem-summary .sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+.rem-muted {
+  color: #5d6a62;
+  font-size: 0.9rem;
+}
+.rem-bad {
+  color: #b42318;
+}
+
+/* summary card on the enquiries page */
+.rem-summary__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+.rem-badge {
+  display: inline-block;
+  vertical-align: middle;
+  margin-left: 4px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  background: #ebe9e6;
+  color: #57534e;
+}
+.rem-badge.is-on {
+  background: #d9f5df;
+  color: #15803d;
+}
+
+/* hero with the master switch */
+.rem-hero {
+  border-left: 6px solid #9aa39d;
+}
+.rem-hero.is-on {
+  border-left-color: #15803d;
+  background: linear-gradient(90deg, #f1fbf3, #fff 60%);
+}
+.rem-hero.is-off {
+  background: #fafaf8;
+}
+.rem-hero__main {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+.rem-hero__title {
+  margin: 0;
+  font-size: 1.35rem;
+}
+.rem-hero__next {
+  margin: 4px 0 0;
+  font-size: 1.02rem;
+}
+.rem-hero__today {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 22px;
+  margin-top: 16px;
+  font-size: 0.95rem;
+}
+.rem-hero__today strong {
+  font-size: 1.25rem;
+  margin-right: 4px;
+}
+.rem-hero__last {
+  margin: 10px 0 0;
+}
+
+.rem-switch {
+  position: relative;
+  flex: none;
+  width: 74px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: #c9cec9;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.rem-switch.is-on {
+  background: #15803d;
+}
+.rem-switch__knob {
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.25);
+  transition: transform 0.2s;
+}
+.rem-switch.is-on .rem-switch__knob {
+  transform: translateX(34px);
+}
+.rem-switch:focus-visible {
+  outline: 3px solid #b68b43;
+  outline-offset: 3px;
+}
+
+/* chips */
+.rem-chips {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rem-chip {
+  padding: 9px 16px;
+  border: 1.5px solid #d5d9d1;
+  border-radius: 999px;
+  background: #fff;
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.rem-chip:hover {
+  border-color: #244b39;
+}
+.rem-chip.is-on {
+  background: #244b39;
+  border-color: #244b39;
+  color: #fff;
+}
+.rem-chip--day {
+  min-width: 62px;
+  text-align: center;
+}
+.rem-quick {
+  margin-left: 6px;
+  font-size: 0.88rem;
+}
+.rem-custom {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+.rem-custom input {
+  padding: 8px 10px;
+}
+.rem-paused {
+  padding: 9px 14px;
+  border-radius: 8px;
+  background: #fdecc8;
+  color: #92400e;
+  font-weight: 700;
+}
+.rem-email {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 6px 6px 14px;
+  border-radius: 999px;
+  background: #eef3ef;
+  font-weight: 600;
+  font-size: 0.92rem;
+}
+.rem-email button {
+  width: 26px;
+  height: 26px;
+  border: 0;
+  border-radius: 50%;
+  background: #d5ded7;
+  font-size: 1rem;
+  line-height: 1;
+  cursor: pointer;
+}
+.rem-email button:hover {
+  background: #f3c6c2;
+  color: #b42318;
+}
+.rem .a-check {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 8px 0;
+}
+
+/* toast */
+.rem-toast {
+  position: fixed;
+  left: 50%;
+  bottom: 22px;
+  z-index: 100;
+  transform: translateX(-50%);
+  max-width: calc(100vw - 32px);
+  padding: 12px 18px;
+  border-radius: 10px;
+  background: #142d25;
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 14px 30px -12px rgba(0, 0, 0, 0.5);
+}
+.rem-toast--error {
+  background: #b42318;
+}

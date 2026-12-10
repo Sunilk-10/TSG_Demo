@@ -1,0 +1,29 @@
+{
+  "name": "tsg-website",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Times Scholars Gurukul — responsive multi-page school website (React + Vite)",
+  "scripts": {
+    "dev": "node server/index.mjs",
+    "dev:static": "vite",
+    "sitemap": "node scripts/generate-sitemap.mjs",
+    "prebuild": "node scripts/generate-sitemap.mjs",
+    "build": "vite build",
+    "start": "node server/index.mjs --prod",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "pg": "^8.23.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-router-dom": "^6.28.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^4.3.4",
+    "vite": "^5.4.11"
+  },
+  "engines": {
+    "node": ">=18.17"
+  }
+}

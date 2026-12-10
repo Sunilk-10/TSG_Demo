@@ -1,0 +1,423 @@
+/* =====================================================================
+   Ribbon button animations
+   Small, quick hover / press effects for the buttons and links in every
+   ribbon of the site: the top strip, the main menu, the dropdowns, the
+   call-to-action bands and the footer.
+   Everything here switches off for visitors who ask for reduced motion.
+   ===================================================================== */
+
+/* ---------- All buttons: lift, soft shadow, press, arrow nudge ---------- */
+.btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition: background 0.25s var(--ease), color 0.25s var(--ease), border-color 0.25s var(--ease),
+    transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.btn:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px -10px rgba(20, 45, 37, 0.55);
+}
+.btn:active:not(:disabled) {
+  transform: translateY(0) scale(0.97);
+  box-shadow: none;
+  transition-duration: 0.08s;
+}
+.btn > span[aria-hidden='true'] {
+  display: inline-block;
+  transition: transform 0.25s var(--ease);
+}
+.btn:hover > span[aria-hidden='true'] {
+  transform: translateX(4px);
+}
+/* light sweep across the button on hover */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.35) 50%, transparent 70%);
+  transform: translateX(-120%);
+}
+.btn:hover:not(:disabled)::after {
+  animation: ribbonShine 0.75s var(--ease);
+}
+
+/* ---------- Top strip ---------- */
+.top-strip a,
+.lang-switch__btn {
+  transition: color 0.2s, background 0.2s, transform 0.2s var(--ease);
+}
+.top-strip__info a,
+.top-strip__cbt,
+.top-strip__cta {
+  background: linear-gradient(currentColor, currentColor) left bottom / 0 1px no-repeat;
+  transition: color 0.2s, background-size 0.3s var(--ease);
+}
+.top-strip__info a:hover,
+.top-strip__cbt:hover,
+.top-strip__cta:hover {
+  background-size: 100% 1px;
+}
+/* "live" dot on the Online Entrance Test link */
+.top-strip__cbt {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.top-strip__cbt::before {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #1f9d55;
+  box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.55);
+  animation: ribbonPulse 2s ease-out infinite;
+}
+/* the Admissions-open arrow gives a small nudge every few seconds */
+.top-strip__cta span[aria-hidden='true'] {
+  display: inline-block;
+  animation: ribbonNudge 3.2s var(--ease) infinite;
+}
+.top-strip__cta:hover span[aria-hidden='true'] {
+  animation: none;
+  transform: translateX(4px);
+  transition: transform 0.2s var(--ease);
+}
+.lang-switch__btn:hover:not(.is-on) {
+  background: rgba(36, 75, 57, 0.09);
+  transform: translateY(-1px);
+}
+.lang-switch__btn:active {
+  transform: scale(0.93);
+}
+
+/* ---------- Main menu (desktop) ---------- */
+@media (min-width: 1281px) {
+  .nav-item__link {
+    position: relative;
+    border-bottom-color: transparent !important;
+  }
+  /* gold underline grows out from the centre */
+  .nav-item__link::after {
+    content: '';
+    position: absolute;
+    left: 0.65rem;
+    right: 0.25rem;
+    bottom: 2px;
+    height: 2px;
+    border-radius: 2px;
+    background: var(--gold);
+    transform: scaleX(0);
+    transition: transform 0.3s var(--ease);
+  }
+  .nav-item__link:hover::after,
+  .nav-item__link.active::after,
+  .nav-item.is-expanded .nav-item__link::after {
+    transform: scaleX(1);
+  }
+  .nav-item:hover .nav-item__toggle {
+    color: var(--green);
+  }
+  .nav-item:hover:not(.is-expanded) .nav-item__toggle svg {
+    transform: translateY(2px);
+  }
+  /* dropdown items slide in one after another */
+  .dropdown:not([hidden]) li {
+    animation: ribbonItemIn 0.3s var(--ease) both;
+  }
+  .dropdown li:nth-child(2) { animation-delay: 0.03s; }
+  .dropdown li:nth-child(3) { animation-delay: 0.06s; }
+  .dropdown li:nth-child(4) { animation-delay: 0.09s; }
+  .dropdown li:nth-child(5) { animation-delay: 0.12s; }
+  .dropdown li:nth-child(6) { animation-delay: 0.15s; }
+  .dropdown li:nth-child(n + 7) { animation-delay: 0.18s; }
+}
+
+/* dropdown links: a gold bar appears on the left */
+.dropdown a {
+  position: relative;
+}
+.dropdown a::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 22%;
+  bottom: 22%;
+  width: 3px;
+  border-radius: 2px;
+  background: var(--gold);
+  transform: scaleY(0);
+  transition: transform 0.22s var(--ease);
+}
+.dropdown a:hover::before,
+.dropdown a:focus-visible::before {
+  transform: scaleY(1);
+}
+
+/* Admissions button in the menu: a gentle shine every few seconds */
+.nav-item--cta .btn::after {
+  animation: ribbonShine 0.9s var(--ease) 2s, ribbonShineLoop 7s var(--ease) 4s infinite;
+}
+.nav-item--cta .btn:hover::after {
+  animation: ribbonShine 0.75s var(--ease);
+}
+
+/* mobile menu: rows slide slightly when tapped/hovered */
+@media (max-width: 1280px) {
+  .nav-item__link {
+    transition: color 0.2s, padding-left 0.25s var(--ease);
+  }
+  .nav-item__link:hover,
+  .nav-item__link:active {
+    padding-left: 0.4rem;
+  }
+  .primary-nav.is-open .nav-item {
+    animation: ribbonItemIn 0.35s var(--ease) both;
+  }
+  .primary-nav.is-open .nav-item:nth-child(2) { animation-delay: 0.03s; }
+  .primary-nav.is-open .nav-item:nth-child(3) { animation-delay: 0.06s; }
+  .primary-nav.is-open .nav-item:nth-child(4) { animation-delay: 0.09s; }
+  .primary-nav.is-open .nav-item:nth-child(5) { animation-delay: 0.12s; }
+  .primary-nav.is-open .nav-item:nth-child(6) { animation-delay: 0.15s; }
+  .primary-nav.is-open .nav-item:nth-child(7) { animation-delay: 0.18s; }
+  .primary-nav.is-open .nav-item:nth-child(n + 8) { animation-delay: 0.21s; }
+  .menu-toggle {
+    transition: border-color 0.2s, transform 0.2s var(--ease);
+  }
+  .menu-toggle:hover {
+    border-color: var(--green);
+  }
+  .menu-toggle:active {
+    transform: scale(0.95);
+  }
+}
+
+/* ---------- Footer links ---------- */
+.site-footer ul a {
+  display: inline-block;
+  transition: color 0.2s, transform 0.25s var(--ease);
+}
+.site-footer ul a:hover {
+  transform: translateX(4px);
+}
+.site-footer__social a {
+  transition: color 0.2s, transform 0.25s var(--ease);
+}
+.site-footer__social a:hover {
+  transform: translateY(-2px);
+}
+
+/* ---------- Keyframes ---------- */
+@keyframes ribbonShine {
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
+}
+@keyframes ribbonShineLoop {
+  0%, 88% { transform: translateX(-120%); }
+  100% { transform: translateX(120%); }
+}
+@keyframes ribbonPulse {
+  0% { box-shadow: 0 0 0 0 rgba(31, 157, 85, 0.55); }
+  70%, 100% { box-shadow: 0 0 0 7px rgba(31, 157, 85, 0); }
+}
+@keyframes ribbonNudge {
+  0%, 80%, 100% { transform: translateX(0); }
+  86% { transform: translateX(4px); }
+  92% { transform: translateX(0); }
+  96% { transform: translateX(2px); }
+}
+@keyframes ribbonItemIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: none; }
+}
+
+/* ---------- Visitors who prefer less motion ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .btn::after,
+  .nav-item--cta .btn::after,
+  .top-strip__cbt::before,
+  .top-strip__cta span[aria-hidden='true'],
+  .dropdown li,
+  .primary-nav.is-open .nav-item {
+    animation: none !important;
+  }
+  .btn:hover:not(:disabled),
+  .lang-switch__btn:hover,
+  .site-footer ul a:hover,
+  .site-footer__social a:hover {
+    transform: none;
+  }
+}
+
+/* =====================================================================
+   Header layout — the top strip and the menu bar use a wider frame than
+   the page content, so the logo sits further left and the menu spreads
+   evenly across the bar.
+   ===================================================================== */
+@media (min-width: 1281px) {
+  .top-strip > .wrap,
+  .site-header > .wrap {
+    width: min(1720px, 96%);
+  }
+  .site-header__inner {
+    gap: 2rem;
+  }
+  .primary-nav {
+    flex: 1;
+    display: flex;
+    justify-content: flex-end;
+  }
+  .primary-nav__list {
+    width: 100%;
+    max-width: 1180px;
+    justify-content: space-between;
+  }
+  .nav-item__row {
+    align-items: center;
+  }
+  .nav-item__link {
+    line-height: 1.2;
+  }
+}
+@media (min-width: 1281px) and (max-width: 1499px) {
+  .primary-nav__list {
+    max-width: none;
+  }
+}
+
+/* =====================================================================
+   Animations for the other buttons across the site
+   ===================================================================== */
+
+/* "Read more →" style text links: underline grows, link slides */
+.text-link {
+  display: inline-block;
+  border-bottom-color: transparent;
+  background: linear-gradient(var(--gold), var(--gold)) left bottom / 100% 1px no-repeat;
+  transition: color 0.2s, transform 0.25s var(--ease), background-size 0.3s var(--ease);
+}
+.text-link:hover {
+  transform: translateX(3px);
+  background-size: 100% 2px;
+}
+
+/* chips (gallery filters), fee tabs, feedback options */
+.chip,
+.fee-tab,
+.feedback-type__option {
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.chip:hover,
+.fee-tab:hover,
+.feedback-type__option:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px -12px rgba(20, 45, 37, 0.6);
+}
+.chip:active,
+.fee-tab:active {
+  transform: scale(0.95);
+  transition-duration: 0.08s;
+}
+.chip[aria-pressed='true'],
+.fee-tab[aria-selected='true'] {
+  animation: ribbonPop 0.3s var(--ease);
+}
+
+/* round arrow buttons: leadership slider, hero video controls, photo viewer, pop-up close */
+.leader-slider__btn,
+.hero__controls button,
+.lightbox__nav,
+.lightbox__close,
+.cbt-popup__close {
+  transition: background 0.2s, color 0.2s, border-color 0.2s, transform 0.25s var(--ease), box-shadow 0.25s;
+}
+.leader-slider__btn:hover,
+.hero__controls button:hover,
+.lightbox__nav:hover,
+.lightbox__close:hover,
+.cbt-popup__close:hover {
+  transform: scale(1.1);
+  box-shadow: 0 6px 16px -8px rgba(0, 0, 0, 0.45);
+}
+.leader-slider__btn:active,
+.hero__controls button:active,
+.lightbox__nav:active,
+.lightbox__close:active,
+.cbt-popup__close:active {
+  transform: scale(0.92);
+  transition-duration: 0.08s;
+}
+.lightbox__close:hover,
+.cbt-popup__close:hover {
+  transform: scale(1.1) rotate(90deg);
+}
+
+/* slider dots */
+.life__dot {
+  transition: width 0.3s var(--ease), background 0.2s, transform 0.2s var(--ease);
+}
+.life__dot:hover:not(.is-on) {
+  transform: scaleY(1.4);
+}
+
+/* quick links band, related pages, page sub-menu */
+.quick-links a {
+  transition: background 0.25s var(--ease), padding-left 0.3s var(--ease);
+}
+.quick-links a:hover {
+  padding-left: 2.4rem;
+}
+.related-list a {
+  transition: border-color 0.2s, background 0.2s, transform 0.25s var(--ease), box-shadow 0.25s var(--ease);
+}
+.related-list a:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 12px 22px -16px rgba(20, 45, 37, 0.55);
+}
+.subnav a {
+  transition: color 0.2s, border-color 0.25s var(--ease), background 0.2s;
+}
+.subnav a:hover {
+  background: rgba(36, 75, 57, 0.05);
+}
+
+/* breadcrumb and contact links */
+.breadcrumb a,
+.career-contact a,
+.contact-quick__item a,
+.apply-info__contact a {
+  transition: color 0.2s, opacity 0.2s;
+}
+
+/* form submit buttons show a small press as well (they use .btn, covered above) */
+
+@keyframes ribbonPop {
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .chip[aria-pressed='true'],
+  .fee-tab[aria-selected='true'] {
+    animation: none !important;
+  }
+  .text-link:hover,
+  .chip:hover,
+  .fee-tab:hover,
+  .feedback-type__option:hover,
+  .leader-slider__btn:hover,
+  .hero__controls button:hover,
+  .lightbox__nav:hover,
+  .lightbox__close:hover,
+  .cbt-popup__close:hover,
+  .life__dot:hover,
+  .related-list a:hover {
+    transform: none;
+  }
+  .quick-links a:hover {
+    padding-left: 2rem;
+  }
+}
