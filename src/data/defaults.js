@@ -5,6 +5,8 @@
 import { SCHOOL } from './site.js';
 import { MEDIA } from './media.js';
 import { SECTIONS } from './sections.js';
+import { ensureClubs } from './clubs.js';
+import { PRIVACY_DEFAULTS } from './privacy.js';
 import { GALLERY_CATEGORIES, GALLERY_ITEMS } from './gallery.js';
 import { FEES_DEFAULTS } from './fees.js';
 import { CONTACT_DEFAULTS, CAREERS_DEFAULTS } from './contact.js';
@@ -68,11 +70,12 @@ export const DEFAULT_CONTENT = {
   life: LIFE_DEFAULTS,
   sports: SPORTS_DEFAULTS,
   cbtPopup: CBT_POPUP_DEFAULTS,
+  privacy: PRIVACY_DEFAULTS,
   fees: FEES_DEFAULTS,
   contact: CONTACT_DEFAULTS,
   careers: CAREERS_DEFAULTS,
   media: MEDIA,
-  sections: SECTIONS,
+  sections: ensureClubs(SECTIONS),
   gallery: { categories: GALLERY_CATEGORIES, items: GALLERY_ITEMS },
   admissions: {
     steps: ADMISSION_STEPS,
@@ -112,6 +115,7 @@ export function withDefaults(stored) {
     life: { ...LIFE_DEFAULTS, ...(c.life || {}), items: Array.isArray(c.life?.items) ? c.life.items : LIFE_DEFAULTS.items },
     sports: { ...SPORTS_DEFAULTS, ...(c.sports || {}), items: Array.isArray(c.sports?.items) ? c.sports.items : SPORTS_DEFAULTS.items },
     cbtPopup: { ...CBT_POPUP_DEFAULTS, ...(c.cbtPopup || {}) },
+    privacy: { ...PRIVACY_DEFAULTS, ...(c.privacy || {}), sections: Array.isArray(c.privacy?.sections) ? c.privacy.sections : PRIVACY_DEFAULTS.sections },
     leaders: { ...LEADERS_DEFAULTS, ...(c.leaders || {}), items: Array.isArray(c.leaders?.items) ? c.leaders.items : LEADERS_DEFAULTS.items },
     media: {
       ...DEFAULT_CONTENT.media,
@@ -125,6 +129,6 @@ export function withDefaults(stored) {
       ...(c.admissions || {}),
       enquiry: { ...ENQUIRY_DEFAULTS, ...(c.admissions?.enquiry || {}) },
     },
-    sections: Array.isArray(c.sections) && c.sections.length ? c.sections : DEFAULT_CONTENT.sections,
+    sections: Array.isArray(c.sections) && c.sections.length ? ensureClubs(c.sections) : DEFAULT_CONTENT.sections,
   };
 }

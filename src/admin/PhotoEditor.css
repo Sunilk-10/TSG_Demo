@@ -1,0 +1,242 @@
+/* Admin photo adjustment window */
+.pe {
+  z-index: 400;
+}
+.pe__panel {
+  width: min(1060px, 100%);
+}
+.pe__body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: 1.2rem;
+  align-items: start;
+}
+.pe__stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: repeating-conic-gradient(#e7eae4 0% 25%, #f3f5f1 0% 50%) 50% / 20px 20px;
+}
+.pe__frame {
+  position: relative;
+  max-width: 100%;
+  box-shadow: 0 10px 30px -12px rgba(0, 0, 0, 0.45);
+  outline: 2px solid #fff;
+}
+.pe__frame canvas {
+  display: block;
+  max-width: 100%;
+  cursor: grab;
+  touch-action: none;
+}
+.pe__frame canvas:active {
+  cursor: grabbing;
+}
+/* rule-of-thirds guide */
+.pe__grid {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: linear-gradient(to right, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.55) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.55) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.55) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.55) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(33.33% - 0.5px), rgba(255, 255, 255, 0.55) calc(33.33% - 0.5px), rgba(255, 255, 255, 0.55) calc(33.33% + 0.5px), transparent calc(33.33% + 0.5px), transparent calc(66.66% - 0.5px), rgba(255, 255, 255, 0.55) calc(66.66% - 0.5px), rgba(255, 255, 255, 0.55) calc(66.66% + 0.5px), transparent calc(66.66% + 0.5px));
+}
+.pe__tip {
+  margin: 0;
+  text-align: center;
+}
+.pe__tools {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+.pe__group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.pe__label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #6b7a70;
+}
+.pe__chips,
+.pe__row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+.pe__chip,
+.pe__btn,
+.pe__icon {
+  padding: 0.4rem 0.65rem;
+  border: 1px solid var(--a-line, #d9ddd6);
+  border-radius: 999px;
+  background: #fff;
+  color: #1f2a24;
+  font: inherit;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.pe__btn,
+.pe__icon {
+  border-radius: 7px;
+}
+.pe__icon {
+  width: 36px;
+  padding: 0.35rem 0;
+  font-size: 1rem;
+}
+.pe__chip:hover,
+.pe__btn:hover,
+.pe__icon:hover {
+  border-color: #244b39;
+}
+.pe__chip.is-on,
+.pe__btn.is-on {
+  background: #244b39;
+  border-color: #244b39;
+  color: #fff;
+}
+.pe__slider {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+.pe__slider span {
+  display: flex;
+  justify-content: space-between;
+}
+.pe__slider em {
+  font-style: normal;
+  font-weight: 500;
+  color: #6b7a70;
+}
+.pe__slider input {
+  width: 100%;
+  accent-color: #244b39;
+}
+.pe__reset {
+  align-self: flex-start;
+}
+.pe__note {
+  max-width: 52ch;
+  font-weight: 500;
+}
+.pe__actions {
+  display: flex;
+  gap: 0.6rem;
+}
+@media (max-width: 860px) {
+  .pe__body {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Fit to page banner */
+.pe__fit {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  width: 100%;
+  padding: 0.75rem 0.9rem;
+  border: 2px solid #244b39;
+  border-radius: 10px;
+  background: #fff;
+  color: #244b39;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s, transform 0.2s;
+}
+.pe__fit > span:first-child {
+  font-size: 1.6rem;
+}
+.pe__fit strong {
+  display: block;
+  font-size: 0.98rem;
+}
+.pe__fit small {
+  display: block;
+  margin-top: 0.1rem;
+  font-size: 0.8rem;
+  color: #5d6c62;
+}
+.pe__fit:hover {
+  transform: translateY(-1px);
+  background: #f0f5ef;
+}
+.pe__fit.is-on {
+  background: #244b39;
+  color: #fff;
+}
+.pe__fit.is-on small {
+  color: rgba(255, 255, 255, 0.8);
+}
+/* banner preview: the dark overlay and title block, like the real banner */
+.pe__banner-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(0deg, rgba(20, 45, 37, 0.85), rgba(20, 45, 37, 0.25));
+}
+.pe__banner-text {
+  position: absolute;
+  left: 6%;
+  bottom: 14%;
+  width: 34%;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  pointer-events: none;
+}
+.pe__banner-text i,
+.pe__banner-text b {
+  display: block;
+  height: 5px;
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.7);
+}
+.pe__banner-text i:first-child {
+  width: 30%;
+  background: #d8b46a;
+}
+.pe__banner-text b {
+  height: 14px;
+  width: 70%;
+  background: rgba(255, 255, 255, 0.9);
+}
+.pe__phone {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  border: 2px dashed rgba(255, 255, 255, 0.95);
+  box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.12);
+  pointer-events: none;
+}
+.pe__phone em {
+  position: absolute;
+  top: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 0.68rem;
+  font-style: normal;
+  white-space: nowrap;
+}
+.pe__lowres {
+  max-width: 640px;
+  margin: 0;
+}

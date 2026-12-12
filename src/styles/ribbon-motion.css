@@ -421,3 +421,30 @@
     padding-left: 2rem;
   }
 }
+
+/* =====================================================================
+   Long menus (e.g. Clubs): two columns so the whole list fits on screen,
+   and the menu scrolls by itself (not the page) on short screens.
+   ===================================================================== */
+@media (min-width: 1281px) {
+  .dropdown--cols:not([hidden]) {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(230px, 1fr));
+    column-gap: 0.4rem;
+    width: min(560px, 92vw);
+    max-width: none;
+  }
+  .dropdown--cols > li:first-child {
+    grid-column: 1 / -1;
+  }
+  .dropdown--cols a {
+    padding-block: 0.55rem;
+  }
+}
+@media (min-width: 1281px) and (max-height: 760px) {
+  .dropdown:not([hidden]) {
+    max-height: calc(100vh - var(--header-h) - 40px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+}

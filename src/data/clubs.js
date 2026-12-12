@@ -1,0 +1,216 @@
+// TSG Student Clubs — its own main section of the website (menu: "Clubs").
+// Every club is a page under /student-clubs/<club>. Everything here is edited in
+// Admin › Pages › TSG Student Clubs (add / remove / reorder clubs, photos, colours, icons).
+// Details such as meeting days and mentors are marked "awaiting school approval" until the school confirms them.
+
+export const CLUB_GROUPS = ['Science & Technology', 'Arts & Culture', 'Leadership & Service', 'Mind & Wellness'];
+
+const club = (slug, title, icon, color, group, summary, intro, highlights, blocks) => ({
+  slug,
+  title,
+  icon,
+  color,
+  group,
+  image: `club-${slug}`, // photo slot (Admin › Pages › club › Page image)
+  summary,
+  description: `${title} at Times Scholars Gurukul, Bhubaneswar — ${summary.charAt(0).toLowerCase()}${summary.slice(1)}`,
+  intro,
+  highlights,
+  facts: [
+    ['Club group', group],
+    ['Open to', 'Awaiting school approval'],
+    ['Meets', 'Awaiting school approval'],
+  ],
+  blocks: [
+    ...blocks,
+    { heading: 'Meeting days and mentor', text: 'Club timings, the teacher-mentor and how to join will be announced by the school.', pending: true },
+  ],
+  photos: [],
+});
+
+export const CLUBS_SECTION = {
+  id: 'clubs',
+  label: 'Clubs',
+  title: 'TSG Student Clubs',
+  path: '/student-clubs',
+  eyebrow: 'Beyond the classroom',
+  tagline: 'Find your passion, lead with purpose',
+  image: 'clubs',
+  description:
+    'TSG Student Clubs — science, coding, robotics, arts, debate, eco, wellness and more at Times Scholars Gurukul, Bhubaneswar. Every student finds a place to explore, create and lead.',
+  intro:
+    'Clubs are at the heart of student life at Times Scholars Gurukul. Run by students and guided by teachers, each club is a place to follow a passion, learn by doing, work as a team and take the lead — from building robots and debating ideas to caring for the environment and performing on stage.',
+  // home page band (Admin › Pages › TSG Student Clubs › Overview)
+  showOnHome: true,
+  homeEyebrow: 'TSG Student Clubs',
+  homeTitle: 'A club for every passion',
+  homeText: 'Science, technology, arts, leadership and wellness — our student clubs turn interests into skills, friendships and confidence.',
+  ctaTitle: 'Have an idea for a new club?',
+  ctaText: 'Students are encouraged to propose new clubs. Speak to your class teacher or write to the school office.',
+  photos: [],
+  children: [
+    club(
+      'robotics-club',
+      'Robotics Club',
+      '🤖',
+      '#2f6fb3',
+      'Science & Technology',
+      'Design, build and program robots as a team.',
+      'Members learn the basics of sensors, motors and programming, then put them together to build robots that solve real challenges — and prepare for inter-school competitions.',
+      ['Hands-on building', 'Programming basics', 'Teamwork', 'Competitions'],
+      [{ heading: 'Learn by building', text: 'Every session ends with something that moves: small projects grow into bigger team builds through the year.' }],
+    ),
+    club(
+      'coding-ai-club',
+      'Coding & AI Club',
+      '💻',
+      '#5b4bc4',
+      'Science & Technology',
+      'Write code, create apps and explore artificial intelligence.',
+      'From first programs to simple games, websites and AI experiments, members learn to think logically and turn ideas into working projects.',
+      ['Logical thinking', 'Games & apps', 'AI experiments', 'Project showcase'],
+      [{ heading: 'Ideas into projects', text: 'Members work on small projects in pairs and present them to the club, learning to explain how their code works.' }],
+    ),
+    club(
+      'science-club',
+      'Science Club',
+      '🔬',
+      '#1f8a70',
+      'Science & Technology',
+      'Experiments, models and the joy of asking “why?”.',
+      'The Science Club makes curiosity practical — through experiments, working models, science quizzes and preparation for science exhibitions.',
+      ['Experiments', 'Working models', 'Science fairs', 'Quizzes'],
+      [{ heading: 'Curiosity in action', text: 'Members design simple experiments, record what they see and share their findings with the school.' }],
+    ),
+    club(
+      'maths-club',
+      'Maths Club',
+      '➗',
+      '#c0392b',
+      'Science & Technology',
+      'Puzzles, games and problem-solving with numbers.',
+      'Members discover that maths is everywhere — through puzzles, number games, olympiad-style problems and real-life applications.',
+      ['Puzzles & games', 'Olympiad practice', 'Mental maths', 'Problem solving'],
+      [{ heading: 'Think it through', text: 'Challenges are solved together, so members learn different ways to reach the same answer.' }],
+    ),
+    club(
+      'art-craft-club',
+      'Art & Craft Club',
+      '🎨',
+      '#d35400',
+      'Arts & Culture',
+      'Painting, sketching and creative craft work.',
+      'A space for every young artist to explore colour, form and materials — from sketching and painting to craft, clay and recycled-art projects.',
+      ['Painting & sketching', 'Craft projects', 'Exhibitions', 'Recycled art'],
+      [{ heading: 'Create and display', text: 'Work from the club is displayed around the campus and at school exhibitions.' }],
+    ),
+    club(
+      'music-dance-club',
+      'Music & Dance Club',
+      '🎵',
+      '#b03a74',
+      'Arts & Culture',
+      'Sing, play and dance — classical and contemporary.',
+      'Members practise vocal and instrumental music and Indian classical and contemporary dance, and perform at school events and celebrations.',
+      ['Vocal & instruments', 'Classical & folk dance', 'Stage performances', 'Celebrations'],
+      [{ heading: 'On stage with confidence', text: 'Regular performances at assemblies and events help members grow in confidence.' }],
+    ),
+    club(
+      'drama-club',
+      'Drama & Theatre Club',
+      '🎭',
+      '#8e44ad',
+      'Arts & Culture',
+      'Acting, scripts and the magic of the stage.',
+      'Members learn voice, expression and stagecraft, write short scripts and put on plays — building confidence and communication skills along the way.',
+      ['Acting skills', 'Script writing', 'Stagecraft', 'Annual plays'],
+      [{ heading: 'Every role matters', text: 'Actors, writers, set designers and stage managers all play a part in every production.' }],
+    ),
+    club(
+      'photography-club',
+      'Photography & Media Club',
+      '📷',
+      '#34495e',
+      'Arts & Culture',
+      'Capture school life through the lens.',
+      'Members learn the basics of photography, framing and editing, and help capture school events for the school newsletter and gallery.',
+      ['Photography basics', 'Editing', 'Event coverage', 'School newsletter'],
+      [{ heading: 'Telling stories with pictures', text: 'Club members document campus life and learn how good photos tell a story.' }],
+    ),
+    club(
+      'debate-club',
+      'Debate & Public Speaking Club',
+      '🎤',
+      '#16608a',
+      'Leadership & Service',
+      'Speak up, think fast and argue fairly.',
+      'Through debates, elocution, extempore and Model United Nations-style sessions, members learn to research, reason and speak with confidence.',
+      ['Debates & elocution', 'Extempore', 'MUN-style sessions', 'Research skills'],
+      [{ heading: 'Confidence through speaking', text: 'Members practise every week, give each other feedback and take part in inter-school events.' }],
+    ),
+    club(
+      'eco-club',
+      'Eco Club',
+      '🌱',
+      '#2e8b57',
+      'Leadership & Service',
+      'Care for our campus and our planet.',
+      'Eco Club members lead green initiatives on campus — tree planting, waste segregation, saving water and energy, and awareness drives.',
+      ['Tree planting', 'Waste segregation', 'Saving water & energy', 'Awareness drives'],
+      [{ heading: 'Green campus champions', text: 'Members take small actions every week that add up to a greener, cleaner campus.' }],
+    ),
+    club(
+      'community-service-club',
+      'Community Service Club',
+      '🤝',
+      '#b7791f',
+      'Leadership & Service',
+      'Kindness in action, in school and beyond.',
+      'Members plan and take part in service activities — donation drives, helping younger students and community outreach — learning empathy and responsibility.',
+      ['Donation drives', 'Peer support', 'Outreach', 'Leadership'],
+      [{ heading: 'Learning by giving', text: 'Each project is planned and run by students with guidance from teachers.' }],
+    ),
+    club(
+      'literary-club',
+      'Literary & Reading Club',
+      '📚',
+      '#7b5e3b',
+      'Mind & Wellness',
+      'Books, writing and the love of words.',
+      'Members read and discuss books, write stories and poems, and contribute to the school magazine — in English, Hindi and Odia.',
+      ['Book talks', 'Creative writing', 'School magazine', 'Three languages'],
+      [{ heading: 'Readers and writers', text: 'A shared love of reading grows into confident writing and speaking.' }],
+    ),
+    club(
+      'chess-club',
+      'Chess & Strategy Club',
+      '♟️',
+      '#2c3e50',
+      'Mind & Wellness',
+      'Think ahead, stay calm, play smart.',
+      'Members learn openings, tactics and strategy, play friendly matches and prepare for school and inter-school tournaments.',
+      ['Tactics & strategy', 'Friendly matches', 'Tournaments', 'Focus & patience'],
+      [{ heading: 'Every move counts', text: 'Chess builds focus, patience and planning — skills that help in every subject.' }],
+    ),
+    club(
+      'yoga-wellness-club',
+      'Yoga & Wellness Club',
+      '🧘',
+      '#0f8b8d',
+      'Mind & Wellness',
+      'Healthy body, calm mind.',
+      'Through yoga, breathing exercises, mindfulness and talks on healthy habits, members learn to look after their physical and mental well-being.',
+      ['Yoga', 'Breathing & mindfulness', 'Healthy habits', 'Stress relief'],
+      [{ heading: 'Balance every day', text: 'Simple daily practices help members stay calm, focused and healthy.' }],
+    ),
+  ],
+};
+
+/** Insert the clubs section into stored content that was saved before clubs existed (once). */
+export function ensureClubs(sections) {
+  if (!Array.isArray(sections) || sections.some((s) => s.id === 'clubs')) return sections;
+  const next = [...sections];
+  const after = next.findIndex((s) => s.id === 'co-academics');
+  next.splice(after === -1 ? next.length : after + 1, 0, CLUBS_SECTION);
+  return next;
+}

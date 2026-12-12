@@ -2,12 +2,16 @@ import PageBanner from '../../components/PageBanner/PageBanner.jsx';
 import LinkCard from '../../components/Cards/LinkCard.jsx';
 import CtaBand from '../../components/CtaBand/CtaBand.jsx';
 import MediaFrame from '../../components/MediaFrame/MediaFrame.jsx';
+import PagePhotos from '../../components/PagePhotos/PagePhotos.jsx';
 import useSeo from '../../hooks/useSeo.js';
 import { useImg, childPath } from '../../content/ContentContext.jsx';
 
 export default function SectionOverview({ section }) {
   useSeo({ title: section.title, description: section.description });
   const img = useImg();
+  const shownPages = section.children.filter((c) => c.show !== false);
+  // the first photo in Admin › Pages › "Photos on this page" is used as the banner at the top
+  const bannerPhoto = (section.photos || []).find((x) => x.photo && x.show !== false)?.photo || '';
 
   return (
     <>
@@ -15,7 +19,7 @@ export default function SectionOverview({ section }) {
         eyebrow={section.eyebrow}
         title={section.title}
         lead={section.tagline}
-        image={img(section.image)}
+        image={bannerPhoto || img(section.image)}
         crumbs={[{ label: section.title }]}
       />
 
@@ -31,6 +35,9 @@ export default function SectionOverview({ section }) {
         </div>
       </section>
 
+      {/* Photos added in Admin › Pages › "Photos on this page" */}
+      <PagePhotos id={`photos-${section.id}`} page={section} tone="white" />
+
       <section className="section section--soft">
         <div className="wrap">
           <div className="section-head">
@@ -39,8 +46,8 @@ export default function SectionOverview({ section }) {
               <h2>In this section</h2>
             </div>
           </div>
-          <div className={`card-grid ${section.children.length > 4 ? 'card-grid--3' : 'card-grid--' + section.children.length}`}>
-            {section.children.map((c) => (
+          <div className={`card-grid ${shownPages.length > 4 ? 'card-grid--3' : 'card-grid--' + shownPages.length}`}>
+            {shownPages.map((c) => (
               <LinkCard
                 key={c.slug}
                 to={childPath(section, c)}

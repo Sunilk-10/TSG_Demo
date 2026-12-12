@@ -166,6 +166,8 @@ DATABASE_URL=postgres://tsg_app:<password>@localhost:5432/tsg
 
 ## Deployment notes
 
+**Going live on the VPS (Hostinger KVM 2, with PostgreSQL on the same server): see [`DEPLOY.md`](DEPLOY.md).** The `deploy/` folder has the one-time setup script, nginx and service files, backups and the update command.
+
 For the admin panel to work in production, host on a server that can run Node (a VPS, Render, Railway, etc.): `npm install && npm run build && npm start`, with a persistent disk for `server/uploads` and `server/applications` (and for `server/data`, `server/enquiries` and `server/feedback` too if you are not using PostgreSQL). The Node server already handles client-side routes.
 
 Static-only hosting (Netlify/Vercel static) also works for the public pages — `public/_redirects` is included — but without the admin panel or live edits.

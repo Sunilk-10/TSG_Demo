@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 import MediaFrame from '../MediaFrame/MediaFrame.jsx';
 import { useContent } from '../../content/ContentContext.jsx';
 import useMediaQuery, { usePrefersReducedMotion } from '../../hooks/useMediaQuery.js';
+import './Leadership.css';
 
 const paragraphs = (text) =>
   String(text || '')
@@ -22,15 +23,57 @@ function Sign({ l }) {
   );
 }
 
-function LeaderCard({ l, onReadMore, clamp = false, ...rest }) {
+/** Plays the card's entrance animation once it scrolls into view. */
+function useInView() {
+  const ref = useRef(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return undefined;
+    if (!('IntersectionObserver' in window) || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setInView(true);
+      return undefined;
+    }
+    const io = new IntersectionObserver(
+      ([e]) => {
+        if (e.isIntersecting) {
+          setInView(true);
+          io.disconnect();
+        }
+      },
+      { threshold: 0.2 },
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return [ref, inView];
+}
+
+function LeaderCard({ l, onReadMore, clamp = false, wide = false, index = 0, ...rest }) {
   const paras = paragraphs(l.message);
+  const [ref, inView] = useInView();
   return (
-    <article className="leader-card" {...rest}>
-      <div className="leader-card__head">
-        <MediaFrame src={l.photo} alt={`${l.name}, ${l.designation}`} label={l.name} ratio="1 / 1" className="leader-card__photo" />
-        <Sign l={l} />
+    <article
+      ref={ref}
+      className={`leader-card lc ${wide ? 'lc--wide' : ''} ${inView ? 'is-in' : ''}`}
+      style={{ '--lc-i': index }}
+      {...rest}
+    >
+      <span className="lc__quote" aria-hidden="true">
+        “
+      </span>
+      <div className="lc__head">
+        <div className="lc__photo">
+          <span className="lc__ring" aria-hidden="true" />
+          <MediaFrame src={l.photo} alt={`${l.name}, ${l.designation}`} label={l.name} ratio="1 / 1" className="leader-card__photo" />
+        </div>
+        <p className="lc__sign">
+          <strong>{l.name}</strong>
+          <span>{l.designation}</span>
+          <i className="lc__line" aria-hidden="true" />
+        </p>
       </div>
-      <div className={`leader-message leader-message--small ${clamp ? 'leader-message--clamp' : ''}`}>
+      <div className={`leader-message leader-message--small lc__msg ${clamp ? 'leader-message--clamp' : ''}`}>
         {paras.map((p, i) => (
           <p key={i}>{p}</p>
         ))}
@@ -186,6 +229,109 @@ function LeaderSlideshow({ items, onReadMore }) {
   );
 }
 
+const FLIP_EVERY_MS = 6000; // how long each leader's card stays before flipping to the next
+const FLIP_MS = 450; // half a flip (card turns away, then the next one turns in)
+
+/**
+ * One card that flips (3-D, like turning a card over) to the next leader every few seconds, endlessly.
+ * Pauses while the mouse is over it; arrows and name buttons jump to a person.
+ */
+function LeaderFlip({ items }) {
+  const reduced = usePrefersReducedMotion();
+  const [idx, setIdx] = useState(0);
+  const [leaving, setLeaving] = useState(-1);
+  const [flipped, setFlipped] = useState(false); // no flip-in animation on first show
+  const [paused, setPaused] = useState(false);
+  const n = items.length;
+  const timer = useRef(null);
+
+  const show = useCallback(
+    (next) => {
+      setIdx((cur) => {
+        const target = ((next(cur) % n) + n) % n;
+        if (target === cur) return cur;
+        setLeaving(cur);
+        setFlipped(true);
+        clearTimeout(timer.current);
+        timer.current = setTimeout(() => setLeaving(-1), FLIP_MS);
+        return target;
+      });
+    },
+    [n],
+  );
+  useEffect(() => () => clearTimeout(timer.current), []);
+
+  // flip on its own, continuously (not for visitors who prefer less motion, not while paused or hidden)
+  useEffect(() => {
+    if (reduced || paused || n < 2) return undefined;
+    const t = setInterval(() => {
+      if (!document.hidden) show((c) => c + 1);
+    }, FLIP_EVERY_MS);
+    return () => clearInterval(t);
+  }, [reduced, paused, n, show, idx]);
+
+  return (
+    <div
+      className={`lflip ${reduced ? 'lflip--still' : ''}`}
+      role="region"
+      aria-roledescription="carousel"
+      aria-label="Messages from our leadership"
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={(e) => !e.currentTarget.contains(e.relatedTarget) && setPaused(false)}
+      onKeyDown={(e) => {
+        if (e.key === 'ArrowRight') show((c) => c + 1);
+        if (e.key === 'ArrowLeft') show((c) => c - 1);
+      }}
+    >
+      <div className="lflip__stage">
+        {items.map((l, i) => (
+          <div
+            key={l.id || l.name}
+            className={`lflip__face ${i === idx ? 'is-active' : ''} ${i === idx && flipped ? 'is-flip-in' : ''} ${i === leaving ? 'is-leaving' : ''}`}
+            aria-hidden={i !== idx}
+            style={{ '--flip-ms': `${FLIP_MS}ms` }}
+          >
+            <LeaderCard l={l} wide />
+          </div>
+        ))}
+      </div>
+
+      <div className="lflip__bar">
+        <button type="button" className="leader-slider__btn" onClick={() => show((c) => c - 1)} aria-label="Previous message">
+          ‹
+        </button>
+        <div className="lflip__names" role="tablist" aria-label="Choose a message">
+          {items.map((l, i) => (
+            <button
+              key={l.id || l.name}
+              type="button"
+              role="tab"
+              aria-selected={i === idx}
+              className={`lflip__name ${i === idx ? 'is-on' : ''}`}
+              onClick={() => show(() => i)}
+            >
+              {l.designation || l.name}
+              {i === idx && !reduced && (
+                <span
+                  key={`p-${idx}`}
+                  className="lflip__progress"
+                  style={{ animationDuration: `${FLIP_EVERY_MS}ms`, animationPlayState: paused ? 'paused' : 'running' }}
+                  aria-hidden="true"
+                />
+              )}
+            </button>
+          ))}
+        </div>
+        <button type="button" className="leader-slider__btn" onClick={() => show((c) => c + 1)} aria-label="Next message">
+          ›
+        </button>
+      </div>
+    </div>
+  );
+}
+
 /** Full-message dialog used by the slideshow’s “Read full message”. */
 function MessageDialog({ leader, onClose }) {
   const closeRef = useRef(null);
@@ -226,7 +372,6 @@ export default function Leadership() {
   const items = (leaders?.items || []).filter((l) => l.show !== false && l.name && String(l.message || '').trim());
   if (!items.length) return null;
   const [featured, ...others] = items;
-  const slideshow = items.length > SLIDESHOW_ABOVE;
 
   return (
     <section className="section leadership" aria-labelledby="leadership-title">
@@ -253,20 +398,24 @@ export default function Leadership() {
           </div>
         </article>
 
-        {others.length > 0 &&
-          (slideshow ? (
-            <div className="leader-more">
-              <LeaderSlideshow items={others} onReadMore={setReading} />
-            </div>
-          ) : (
-            <div className={`leader-grid leader-grid--${Math.min(others.length, 3)}`}>
-              {others.map((l) => (
-                <LeaderCard key={l.id || l.name} l={l} />
-              ))}
-            </div>
-          ))}
+        {/* The first person (Chairman) stays fixed above. One more person → one card;
+            two or more → a single card that keeps flipping from one leader to the next. */}
+        {others.length === 1 && (
+          <div className="leader-grid leader-grid--1">
+            <LeaderCard l={others[0]} wide />
+          </div>
+        )}
+        {others.length > 1 && (
+          <div className="leader-grid leader-grid--1">
+            <LeaderFlip items={others} />
+          </div>
+        )}
       </div>
       {reading && <MessageDialog leader={reading} onClose={() => setReading(null)} />}
     </section>
   );
 }
+
+// The older sliding slideshow is kept for reference but no longer used on the page.
+void LeaderSlideshow;
+void SLIDESHOW_ABOVE;

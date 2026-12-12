@@ -178,7 +178,7 @@ export default function SportPage({ section, page }) {
       {photos.length > 0 && (
         <FramedSlider
           id="sport-photos"
-          title={`${sport.name} at TSG`}
+          title={sport.photosTitle || `${sport.name} at TSG`}
           subtitle={life?.subtitle}
           items={photos}
           settings={life}

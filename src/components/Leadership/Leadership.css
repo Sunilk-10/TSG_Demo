@@ -1,0 +1,388 @@
+/* =====================================================================
+   Leadership message cards (the people below the Chairman's message)
+   – gold top bar grows in, photo has a slowly turning gold ring,
+     big quote mark, card rises into view and lifts on hover.
+   Selectors start with .leadership so they win over global.css.
+   ===================================================================== */
+
+.leadership .lc {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: clamp(1.6rem, 3vw, 2.4rem);
+  background:
+    radial-gradient(circle at 100% 0%, rgba(182, 139, 67, 0.12), transparent 42%),
+    linear-gradient(160deg, var(--white) 0%, var(--ivory) 100%);
+  border: 1px solid var(--line);
+  border-top: 0;
+  box-shadow: 0 18px 40px -30px rgba(20, 45, 37, 0.45);
+  transition:
+    transform 0.5s var(--ease),
+    box-shadow 0.5s var(--ease),
+    border-color 0.4s;
+}
+/* gold bar along the top — grows in from the left */
+.leadership .lc::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--gold), var(--gold-light), var(--gold));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 1s var(--ease) 0.25s;
+}
+.leadership .lc.is-in::before {
+  transform: scaleX(1);
+}
+/* soft green glow that appears on hover */
+.leadership .lc::after {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  width: 320px;
+  height: 320px;
+  right: -120px;
+  bottom: -160px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(36, 75, 57, 0.1), transparent 70%);
+  opacity: 0;
+  transition: opacity 0.6s var(--ease), transform 0.8s var(--ease);
+}
+.leadership .lc:hover {
+  transform: translateY(-6px);
+  border-color: rgba(182, 139, 67, 0.45);
+  box-shadow: 0 30px 50px -30px rgba(20, 45, 37, 0.55);
+}
+.leadership .lc:hover::after {
+  opacity: 1;
+  transform: translate(-30px, -30px);
+}
+
+/* entrance: rise + fade, cards one after another */
+.leadership .lc {
+  opacity: 0;
+  transform: translateY(36px);
+}
+.leadership .lc.is-in {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.8s var(--ease) calc(var(--lc-i, 0) * 120ms),
+    transform 0.8s var(--ease) calc(var(--lc-i, 0) * 120ms),
+    box-shadow 0.5s var(--ease),
+    border-color 0.4s;
+}
+.leadership .lc.is-in:hover {
+  transform: translateY(-6px);
+  transition-delay: 0s;
+}
+
+/* big decorative quote mark */
+.leadership .lc__quote {
+  position: absolute;
+  z-index: -1;
+  top: -0.18em;
+  right: 0.12em;
+  font-family: var(--font-display);
+  font-size: clamp(8rem, 14vw, 12rem);
+  line-height: 1;
+  color: var(--gold);
+  opacity: 0;
+  transform: translateY(-20px) rotate(-8deg);
+  transition: opacity 1s var(--ease) 0.4s, transform 1s var(--ease) 0.4s;
+  pointer-events: none;
+}
+.leadership .lc.is-in .lc__quote {
+  opacity: 0.16;
+  transform: none;
+}
+.leadership .lc:hover .lc__quote {
+  opacity: 0.24;
+  transform: translateY(-4px) rotate(4deg);
+}
+
+/* head: photo + name */
+.leadership .lc__head {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  margin-bottom: 1.3rem;
+}
+.leadership .lc__photo {
+  position: relative;
+  flex-shrink: 0;
+  width: 104px;
+  height: 104px;
+  padding: 6px;
+}
+.leadership .lc__photo .leader-card__photo {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid var(--white);
+  box-shadow: 0 10px 22px -12px rgba(0, 0, 0, 0.5);
+}
+.leadership .lc__photo .leader-card__photo img {
+  transition: transform 0.8s var(--ease);
+}
+.leadership .lc:hover .lc__photo .leader-card__photo img {
+  transform: scale(1.08);
+}
+/* turning gold ring around the photo */
+.leadership .lc__ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, var(--gold), var(--gold-light), transparent 40%, var(--gold) 55%, var(--gold-light), transparent 90%, var(--gold));
+  -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2px));
+  animation: lcSpin 9s linear infinite;
+}
+.leadership .lc:hover .lc__ring {
+  animation-duration: 2.5s;
+}
+
+.leadership .lc__sign {
+  position: relative;
+  margin: 0;
+  padding-bottom: 0.55rem;
+}
+.leadership .lc__sign strong {
+  display: block;
+  font-family: var(--font-display);
+  font-size: clamp(1.35rem, 2vw, 1.65rem);
+  font-weight: 600;
+  line-height: 1.15;
+  color: var(--green-deep);
+}
+.leadership .lc__sign span {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.7rem;
+  border-radius: 999px;
+  background: rgba(182, 139, 67, 0.12);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+}
+/* underline that draws under the name */
+.leadership .lc__line {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 64px;
+  height: 2px;
+  background: var(--gold);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.8s var(--ease) 0.6s, width 0.5s var(--ease);
+}
+.leadership .lc.is-in .lc__line {
+  transform: scaleX(1);
+}
+.leadership .lc:hover .lc__line {
+  width: 110px;
+  transition-delay: 0s;
+}
+
+/* message with a gold rule on the left */
+.leadership .lc__msg {
+  position: relative;
+  padding-left: 1.2rem;
+  border-left: 2px solid rgba(182, 139, 67, 0.45);
+}
+.leadership .lc__msg p {
+  font-size: clamp(1.12rem, 1.5vw, 1.28rem);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+/* one person only: photo & name on the left, message on the right */
+@media (min-width: 861px) {
+  .leadership .lc--wide {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.42fr) 1fr;
+    gap: clamp(1.5rem, 4vw, 3.5rem);
+    align-items: center;
+  }
+  .leadership .lc--wide .lc__head {
+    flex-direction: column;
+    align-items: flex-start;
+    margin: 0;
+  }
+  .leadership .lc--wide .lc__photo {
+    width: 150px;
+    height: 150px;
+    padding: 7px;
+  }
+  .leadership .lc--wide .lc__msg {
+    padding-left: clamp(1.2rem, 3vw, 2.2rem);
+  }
+}
+
+/* inside the slideshow the cards are already moving: no entrance or lift */
+.leadership .leader-slider .lc,
+.leadership .leader-slider .lc.is-in {
+  opacity: 1;
+  transform: none;
+}
+.leadership .leader-slider .lc::before {
+  transform: scaleX(1);
+}
+
+@keyframes lcSpin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadership .lc,
+  .leadership .lc.is-in,
+  .leadership .lc:hover {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  .leadership .lc::before,
+  .leadership .lc__line {
+    transform: scaleX(1);
+    transition: none;
+  }
+  .leadership .lc__quote {
+    opacity: 0.16;
+    transform: none;
+    transition: none;
+  }
+  .leadership .lc__ring {
+    animation: none;
+  }
+}
+
+/* =====================================================================
+   Flipping card: one leader at a time, turns over to the next
+   ===================================================================== */
+.leadership .lflip__stage {
+  display: grid;
+  perspective: 1800px;
+}
+.leadership .lflip__face {
+  grid-area: 1 / 1;
+  visibility: hidden;
+  transform-style: preserve-3d;
+  backface-visibility: hidden;
+  transform-origin: 50% 50%;
+}
+.leadership .lflip__face.is-active,
+.leadership .lflip__face.is-leaving {
+  visibility: visible;
+}
+.leadership .lflip__face.is-leaving {
+  z-index: 2;
+  animation: lflipOut var(--flip-ms, 450ms) cubic-bezier(0.55, 0, 0.8, 0.4) both;
+}
+.leadership .lflip__face.is-flip-in {
+  animation: lflipIn var(--flip-ms, 450ms) cubic-bezier(0.2, 0.6, 0.35, 1) var(--flip-ms, 450ms) both;
+}
+/* the card inside stays still while its face flips */
+.leadership .lflip .lc,
+.leadership .lflip .lc.is-in {
+  opacity: 1;
+  transform: none;
+}
+.leadership .lflip .lc.is-in:hover {
+  transform: none;
+}
+@keyframes lflipOut {
+  from {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+  to {
+    transform: rotateY(-90deg) scale(0.96);
+    filter: brightness(0.85);
+  }
+}
+@keyframes lflipIn {
+  from {
+    transform: rotateY(90deg) scale(0.96);
+    filter: brightness(0.85);
+  }
+  to {
+    transform: rotateY(0deg);
+    filter: brightness(1);
+  }
+}
+
+/* controls: arrows + one button per person with a timer line */
+.leadership .lflip__bar {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.8rem;
+  margin-top: 1.3rem;
+}
+.leadership .lflip__names {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.45rem;
+}
+.leadership .lflip__name {
+  position: relative;
+  overflow: hidden;
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--white);
+  color: var(--ink);
+  font: inherit;
+  font-size: 0.8rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: background 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease);
+}
+.leadership .lflip__name:hover {
+  transform: translateY(-2px);
+  border-color: var(--gold);
+}
+.leadership .lflip__name.is-on {
+  background: var(--green);
+  border-color: var(--green);
+  color: var(--white);
+}
+.leadership .lflip__progress {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 3px;
+  width: 100%;
+  background: var(--gold-light);
+  transform-origin: left;
+  animation-name: lflipProgress;
+  animation-timing-function: linear;
+  animation-fill-mode: both;
+}
+@keyframes lflipProgress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .leadership .lflip__face.is-leaving {
+    display: none;
+  }
+  .leadership .lflip__face.is-flip-in {
+    animation: none;
+  }
+}

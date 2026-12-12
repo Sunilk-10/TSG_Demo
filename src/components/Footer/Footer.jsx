@@ -39,7 +39,7 @@ export default function Footer() {
         <div>
           <h2 className="site-footer__heading">Explore</h2>
           <ul>
-            {sections.map((s) => (
+            {sections.filter((s) => s.show !== false).map((s) => (
               <li key={s.id}>
                 <Link to={s.path}>{s.title}</Link>
               </li>
@@ -60,7 +60,7 @@ export default function Footer() {
           <div>
             <h2 className="site-footer__heading">Academics</h2>
             <ul>
-              {academics.children.map((c) => (
+              {academics.children.filter((c) => c.show !== false).map((c) => (
                 <li key={c.slug}>
                   <Link to={childPath(academics, c)}>{c.title}</Link>
                 </li>

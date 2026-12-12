@@ -490,7 +490,9 @@ async function handleApply(req, res, ip) {
 async function api(req, res, url) {
   const p = url.pathname;
   const m = req.method;
-  const ip = req.socket.remoteAddress || '';
+  // Behind nginx every request comes from 127.0.0.1; with TRUST_PROXY=true use the visitor's address
+  // that nginx puts in X-Real-IP, so rate limits apply per visitor and not to the whole site.
+  const ip = (process.env.TRUST_PROXY === 'true' && String(req.headers['x-real-ip'] || '').trim()) || req.socket.remoteAddress || '';
 
   if (p === '/api/content' && m === 'GET') return json(res, 200, await store.getContent());
   if (p === '/api/careers/apply' && m === 'POST') return handleApply(req, res, ip);

@@ -28,6 +28,7 @@ export const SLOT_LABELS = {
   food: 'Hostel › Health & Food',
   laundry: 'Hostel › Laundry',
   housekeeping: 'Hostel › Housekeeping',
+  clubs: 'TSG Student Clubs — overview',
   gallery: 'Gallery page banner',
   admissions: 'Admissions page banner',
   fees: 'Fee Details page banner',

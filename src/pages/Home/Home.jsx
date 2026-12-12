@@ -7,6 +7,7 @@ import CtaBand from '../../components/CtaBand/CtaBand.jsx';
 import Leadership from '../../components/Leadership/Leadership.jsx';
 import Pride from '../../components/Pride/Pride.jsx';
 import CbtPopup from '../../components/CbtPopup/CbtPopup.jsx';
+import ClubsBand from '../../components/Clubs/ClubsBand.jsx';
 import useSeo from '../../hooks/useSeo.js';
 import { useContent, useImg, childPath } from '../../content/ContentContext.jsx';
 
@@ -100,7 +101,7 @@ export default function Home() {
         <div className="wrap">
           <SectionHead eyebrow="Why choose TSG" title={why.tagline} text={why.intro} link={{ to: why.path, label: 'Discover TSG' }} />
           <div className="card-grid card-grid--3">
-            {why.children.map((c) => (
+            {why.children.filter((c) => c.show !== false).map((c) => (
               <LinkCard key={c.slug} to={childPath(why, c)} title={c.title} text={c.summary} image={img(c.image)} />
             ))}
           </div>
@@ -117,7 +118,7 @@ export default function Home() {
             link={{ to: academics.path, label: 'All programmes' }}
           />
           <ol className="stage-list">
-            {academics.children.map((c, i) => (
+            {academics.children.filter((c) => c.show !== false).map((c, i) => (
               <li key={c.slug}>
                 <Link to={childPath(academics, c)} className="stage">
                   <span className="stage__num">{String(i + 1).padStart(2, '0')}</span>
@@ -139,12 +140,15 @@ export default function Home() {
         <div className="wrap">
           <SectionHead eyebrow="Co-academic activities" title={co.tagline} text={co.intro} link={{ to: co.path, label: 'Explore activities' }} />
           <div className="card-grid card-grid--5">
-            {co.children.map((c) => (
+            {co.children.filter((c) => c.show !== false).map((c) => (
               <LinkCard key={c.slug} to={childPath(co, c)} title={c.title} text={c.summary} image={img(c.image)} />
             ))}
           </div>
         </div>
       </section>
+
+      {/* TSG Student Clubs (Admin › Pages › TSG Student Clubs) */}
+      <ClubsBand />
 
       {/* Facilities */}
       <section className="section">
@@ -155,7 +159,7 @@ export default function Home() {
             <h2>{facilities.tagline}</h2>
             <p>{facilities.intro}</p>
             <ul className="feature-list">
-              {facilities.children.map((c) => (
+              {facilities.children.filter((c) => c.show !== false).map((c) => (
                 <li key={c.slug}>
                   <Link to={childPath(facilities, c)}>
                     <strong>{c.title}</strong>
@@ -177,7 +181,7 @@ export default function Home() {
             <h2>{hostel.tagline}</h2>
             <p>{hostel.intro}</p>
             <ul className="tick-list">
-              {hostel.children.map((c) => (
+              {hostel.children.filter((c) => c.show !== false).map((c) => (
                 <li key={c.slug}>
                   <Link to={childPath(hostel, c)}>{c.title}</Link> — {c.summary}
                 </li>

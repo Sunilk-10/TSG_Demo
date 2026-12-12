@@ -4,6 +4,7 @@ import Layout from './components/Layout/Layout.jsx';
 import Home from './pages/Home/Home.jsx';
 import SectionOverview from './pages/Section/SectionOverview.jsx';
 import SubPage from './pages/Section/SubPage.jsx';
+import ClubsOverview from './pages/Clubs/ClubsOverview.jsx';
 import NotFound from './pages/NotFound/NotFound.jsx';
 import { useContent, childPath } from './content/ContentContext.jsx';
 
@@ -41,8 +42,11 @@ export default function App() {
           <Route index element={<Home />} />
           {sections.map((section) => (
             <Fragment key={section.id}>
-              <Route path={section.path} element={<SectionOverview section={section} />} />
-              {section.children.map((child) => (
+              <Route
+                path={section.path}
+                element={section.id === 'clubs' ? <ClubsOverview section={section} /> : <SectionOverview section={section} />}
+              />
+              {section.children.filter((child) => child.show !== false).map((child) => (
                 <Route key={child.slug} path={childPath(section, child)} element={<SubPage section={section} page={child} />} />
               ))}
               {/* one page per sport: /co-academics/sports/<sport>  (Admin › Sports pages) */}

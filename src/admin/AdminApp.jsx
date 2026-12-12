@@ -10,32 +10,37 @@ import ApplicationsPanel from './ApplicationsPanel.jsx';
 import EnquiriesPanel from './EnquiriesPanel.jsx';
 import { RemindersPanel } from './ReminderSettings.jsx'; // REMINDERS
 import FeedbackPanel from './FeedbackPanel.jsx';
-import { AdmissionsPanel, Dashboard, GalleryPanel, HomePanel, ImagesPanel, LeadershipPanel, PagesPanel, SchoolPanel } from './panels.jsx';
+import { AdmissionsPanel, ClubsPanel, Dashboard, GalleryPanel, HomePanel, ImagesPanel, LeadershipPanel, PagesPanel, SchoolPanel } from './panels.jsx';
 import { useContentStatus } from '../content/ContentContext.jsx';
 import useSeo from '../hooks/useSeo.js';
+import { withDefaults } from '../data/defaults.js';
 import './admin.css';
+import './admin-theme.css';
 
+// [id, label, icon, group] — the sidebar is grouped; the order here is the order shown.
 const TABS = [
-  ['dashboard', 'Dashboard'],
-  ['media', 'Media library'],
-  ['images', 'Images'],
-  ['home', 'Home page'],
-  ['pride', 'Pride (results)'],
-  ['leaders', 'Leadership messages'],
-  ['life', 'Life at TSG'],
-  ['pages', 'Pages'],
-  ['sports', 'Sports pages'],
-  ['gallery', 'Gallery'],
-  ['admissions', 'Admissions'],
-  ['enquiries', 'Admission enquiries'],
-  ['reminders', '⏰ Reminders'], // REMINDERS
-  ['fees', 'Fees'],
-  ['contact', 'Contact page'],
-  ['feedback', 'Feedback & grievances'],
-  ['careers', 'Careers'],
-  ['applications', 'Job applications'],
-  ['school', 'School info'],
+  ['dashboard', 'Dashboard', '📊', 'Overview'],
+  ['pages', 'Pages', '🗂️', 'Website content'],
+  ['home', 'Home page', '🏠', 'Website content'],
+  ['media', 'Media library', '🖼️', 'Website content'],
+  ['images', 'Images', '🧩', 'Website content'],
+  ['pride', 'Pride (results)', '🏆', 'Website content'],
+  ['leaders', 'Leadership messages', '💬', 'Website content'],
+  ['life', 'Life at TSG', '📸', 'Website content'],
+  ['clubs', 'Student Clubs', '🎯', 'Website content'],
+  ['sports', 'Sports pages', '⚽', 'Website content'],
+  ['gallery', 'Gallery', '🎞️', 'Website content'],
+  ['admissions', 'Admissions', '📝', 'Admissions'],
+  ['enquiries', 'Admission enquiries', '📥', 'Admissions'],
+  ['reminders', 'Reminders', '⏰', 'Admissions'], // REMINDERS
+  ['fees', 'Fees', '💰', 'Admissions'],
+  ['contact', 'Contact page', '📞', 'People & messages'],
+  ['feedback', 'Feedback & grievances', '🗣️', 'People & messages'],
+  ['careers', 'Careers', '💼', 'People & messages'],
+  ['applications', 'Job applications', '📄', 'People & messages'],
+  ['school', 'School info', '🏫', 'Settings'],
 ];
+const TAB_GROUPS = [...new Set(TABS.map((t) => t[3]))];
 
 function Login({ onLogin }) {
   const [password, setPassword] = useState('');
@@ -83,6 +88,7 @@ export default function AdminApp() {
   const [media, setMedia] = useState([]);
   const [status, setStatus] = useState({ type: '', text: '' });
   const [navOpen, setNavOpen] = useState(false);
+  const [navFind, setNavFind] = useState('');
   const [newApps, setNewApps] = useState(0);
   const [newEnq, setNewEnq] = useState(0);
   const [newFb, setNewFb] = useState(0);
@@ -105,7 +111,7 @@ export default function AdminApp() {
   }, []);
 
   const loadContent = useCallback(async () => {
-    const c = await api.content();
+    const c = withDefaults(await api.content()); // also fills in sections added after the content was saved (e.g. Student Clubs)
     setDraft(c);
     setSavedJson(JSON.stringify(c));
   }, []);
@@ -145,7 +151,7 @@ export default function AdminApp() {
   const save = async () => {
     setStatus({ type: 'busy', text: 'Saving…' });
     try {
-      const saved = await api.saveContent(draft);
+      const saved = withDefaults(await api.saveContent(draft));
       setDraft(saved);
       setSavedJson(JSON.stringify(saved));
       setStatus({ type: 'ok', text: 'Saved — changes are live on the website.' });
@@ -197,22 +203,60 @@ export default function AdminApp() {
     <div className="a-shell">
       <aside className={`a-side ${navOpen ? 'is-open' : ''}`}>
         <div className="a-side__brand">
-          TSG <span>Admin</span>
+          {draft?.media?.logo ? <img src={draft.media.logo} alt="" className="a-side__logo" /> : <span className="a-side__mark">TSG</span>}
+          <span className="a-side__title">
+            <b>
+              TSG <span>Admin</span>
+            </b>
+            <small>Website control panel</small>
+          </span>
+        </div>
+        <div className="a-side__find">
+          <input type="search" value={navFind} onChange={(e) => setNavFind(e.target.value)} placeholder="Find a menu…" aria-label="Find a menu item" />
         </div>
         <nav aria-label="Admin sections">
-          {TABS.map(([id, label]) => (
-            <button key={id} type="button" className={tab === id ? 'is-on' : ''} onClick={() => { setTab(id); setNavOpen(false); }}>
-              {label}
-              {id === 'applications' && newApps > 0 && <span className="a-navbadge" aria-label={`${newApps} new`}>{newApps}</span>}
-              {id === 'enquiries' && newEnq > 0 && <span className="a-navbadge" aria-label={`${newEnq} new`}>{newEnq}</span>}
-              {id === 'feedback' && newFb > 0 && <span className="a-navbadge" aria-label={`${newFb} new`}>{newFb}</span>}
-            </button>
-          ))}
+          {TAB_GROUPS.map((g) => {
+            const q = navFind.trim().toLowerCase();
+            const list = TABS.filter((t) => t[3] === g && (!q || t[1].toLowerCase().includes(q)));
+            if (!list.length) return null;
+            return (
+              <div key={g} className="a-side__group">
+                <p className="a-side__grouptitle">{g}</p>
+                {list.map(([id, label, icon]) => {
+                  const count = id === 'applications' ? newApps : id === 'enquiries' ? newEnq : id === 'feedback' ? newFb : 0;
+                  return (
+                    <button
+                      key={id}
+                      type="button"
+                      className={tab === id ? 'is-on' : ''}
+                      onClick={() => {
+                        setTab(id);
+                        setNavOpen(false);
+                        setNavFind('');
+                      }}
+                    >
+                      <span className="a-side__icon" aria-hidden="true">
+                        {icon}
+                      </span>
+                      <span className="a-side__label">{label}</span>
+                      {count > 0 && (
+                        <span className="a-navbadge" aria-label={`${count} new`}>
+                          {count}
+                        </span>
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+            );
+          })}
         </nav>
         <div className="a-side__foot">
-          <a href="/" target="_blank" rel="noreferrer">View website ↗</a>
+          <a href="/" target="_blank" rel="noreferrer">
+            <span className="a-side__icon" aria-hidden="true">🌐</span> View website ↗
+          </a>
           <button type="button" onClick={() => { setToken(''); setAuthed(false); }}>
-            Sign out
+            <span className="a-side__icon" aria-hidden="true">⎋</span> Sign out
           </button>
         </div>
       </aside>
@@ -220,7 +264,15 @@ export default function AdminApp() {
       <div className="a-main">
         <header className="a-top">
           <button type="button" className="a-burger" onClick={() => setNavOpen((o) => !o)} aria-label="Menu">☰</button>
-          <h1>{TABS.find(([id]) => id === tab)[1]}</h1>
+          <div className="a-top__title">
+            <span className="a-top__icon" aria-hidden="true">
+              {TABS.find(([id]) => id === tab)[2]}
+            </span>
+            <div>
+              <p className="a-top__crumb">{TABS.find(([id]) => id === tab)[3]}</p>
+              <h1>{TABS.find(([id]) => id === tab)[1]}</h1>
+            </div>
+          </div>
           <div className="a-top__actions">
             {status.text && !(status.type === 'ok' && dirty) && <span className={`a-savestate a-savestate--${status.type}`}>{status.text}</span>}
             {dirty && status.type !== 'busy' && status.type !== 'error' && <span className="a-savestate a-savestate--dirty">Unsaved changes</span>}
@@ -258,13 +310,14 @@ export default function AdminApp() {
         )}
         <main className={`a-content ${dirty ? 'has-savebar' : ''}`}>
           {tab === 'dashboard' && <Dashboard {...props} reloadContent={reloadContent} dirty={dirty} defaultPassword={defaultPassword} newApplications={newApps} newEnquiries={newEnq} newFeedback={newFb} openTab={setTab} />}
-          {tab === 'media' && <MediaLibrary media={media} onMediaChange={onMediaChange} draft={draft} dirty={dirty} reloadContent={reloadContent} openTab={setTab} />}
+          {tab === 'media' && <MediaLibrary media={media} onMediaChange={onMediaChange} draft={draft} update={update} dirty={dirty} reloadContent={reloadContent} openTab={setTab} />}
           {tab === 'images' && <ImagesPanel {...props} />}
           {tab === 'home' && <HomePanel {...props} />}
           {tab === 'pride' && <PridePanel {...props} />}
           {tab === 'life' && <LifePanel {...props} />}
           {tab === 'leaders' && <LeadershipPanel {...props} />}
-          {tab === 'pages' && <PagesPanel {...props} />}
+          {tab === 'pages' && <PagesPanel {...props} openTab={setTab} dirty={dirty} />}
+          {tab === 'clubs' && <ClubsPanel {...props} openTab={setTab} dirty={dirty} />}
           {tab === 'sports' && <SportsPanel {...props} />}
           {tab === 'gallery' && <GalleryPanel {...props} />}
           {tab === 'admissions' && <AdmissionsPanel {...props} dirty={dirty} newEnquiries={newEnq} openTab={setTab} />}

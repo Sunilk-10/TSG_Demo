@@ -4,6 +4,7 @@ import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { SECTIONS } from '../src/data/sections.js';
+import { ensureClubs } from '../src/data/clubs.js';
 import { SPORTS_DEFAULTS, sportSlug } from '../src/data/sports.js';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
@@ -20,7 +21,10 @@ if (existsSync(contentFile)) {
     content = {};
   }
 }
-const sections = Array.isArray(content.sections) && content.sections.length ? content.sections : SECTIONS;
+const sections = ensureClubs(Array.isArray(content.sections) && content.sections.length ? content.sections : SECTIONS).map((s) => ({
+  ...s,
+  children: s.children.filter((c) => c.show !== false),
+}));
 const sports = (Array.isArray(content.sports?.items) ? content.sports.items : SPORTS_DEFAULTS.items).filter((s) => s.show !== false);
 
 // Individual sport pages: /co-academics/sports/<sport>

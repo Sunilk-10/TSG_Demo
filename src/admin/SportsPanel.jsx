@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Checkbox, ImageField, Repeater, StringList, Switch, TextArea, TextInput } from './fields.jsx';
 import { SPORTS_DEFAULTS, sportSlug } from '../data/sports.js';
+import PagePhotos from './PagePhotos.jsx';
 
 const META_TITLE_MAX = 45; // + " | Times Scholars Gurukul" (25) ≈ 70, what Google shows
 const META_DESC_MAX = 160;
@@ -14,12 +15,17 @@ function Count({ value, max }) {
   );
 }
 
-/** Admin › Sports pages: one page per sport under Co-Academics › Sports. */
-export default function SportsPanel({ draft, update, media, onMediaChange }) {
+/**
+ * Admin › Sports pages: one page per sport under Co-Academics › Sports.
+ * Also shown inside Admin › Pages › Co-Academics › Sports › <sport> (embedded: the sport is chosen in the page list).
+ */
+export default function SportsPanel({ draft, update, media, onMediaChange, focus, onFocus, embedded = false }) {
   const S = { ...SPORTS_DEFAULTS, ...(draft.sports || {}) };
   const items = Array.isArray(S.items) ? S.items : [];
   const mp = { media, onMediaChange };
-  const [open, setOpen] = useState(0);
+  const [ownOpen, setOwnOpen] = useState(0);
+  const open = focus ?? ownOpen;
+  const setOpen = onFocus || setOwnOpen;
   const setItems = (next) => update(['sports'], { ...S, items: next });
   const setSport = (i, next) => setItems(items.map((it, k) => (k === i ? next : it)));
   const sport = items[open];
@@ -51,6 +57,15 @@ export default function SportsPanel({ draft, update, media, onMediaChange }) {
 
   return (
     <div className="a-stack">
+      {embedded && sport && (
+        <p className="a-crumb">
+          Co-Academics › Sports › {sport.name || 'Untitled'} ·{' '}
+          <a href={`/co-academics/sports/${sportSlug(sport.slug || sport.name)}`} target="_blank" rel="noreferrer">
+            view ↗
+          </a>
+        </p>
+      )}
+      {!embedded && (
       <section className="a-box">
         <h2>Sports pages</h2>
         <p className="a-hint">
@@ -77,6 +92,7 @@ export default function SportsPanel({ draft, update, media, onMediaChange }) {
           </button>
         </div>
       </section>
+      )}
 
       {sport && (
         <>
@@ -163,31 +179,18 @@ export default function SportsPanel({ draft, update, media, onMediaChange }) {
             />
           </section>
 
-          <section className="a-box">
-            {!(sport.photos || []).some((p) => p.photo) && (
-              <p className="a-alert a-alert--info">
-                No photos added yet — the page shows gallery photos whose caption mentions “{sport.name}”. If there are none, the photo slider is hidden.
-              </p>
-            )}
-            <Repeater
-              key={`ph-${open}`}
-              label={`Photos (${(sport.photos || []).filter((p) => p.photo && p.show !== false).length} shown)`}
-              items={sport.photos || []}
-              onChange={(v) => setSport(open, { ...sport, photos: v })}
-              newItem={() => ({ id: `sp-${Date.now().toString(36)}`, photo: '', caption: '', show: true })}
-              itemTitle={(p) => `${p.caption || 'Photo'}${p.show === false ? '  · hidden' : ''}${!p.photo ? '  · no photo yet' : ''}`}
-              addLabel="Add photo"
-              render={(p, setP) => (
-                <>
-                  <TextInput label="Caption" value={p.caption} onChange={(v) => setP({ ...p, caption: v })} hint="Shown on the photo. Also used as the image description for Google and screen readers." />
-                  <div className="a-field">
-                    <Checkbox label="Show on the website" checked={p.show !== false} onChange={(v) => setP({ ...p, show: v })} />
-                  </div>
-                  <ImageField label="Photo" value={p.photo} onChange={(v) => setP({ ...p, photo: v })} {...mp} />
-                </>
-              )}
-            />
-          </section>
+          {!(sport.photos || []).some((p) => p.photo) && (
+            <p className="a-alert a-alert--info">
+              No photos added yet — the page shows gallery photos whose caption mentions “{sport.name}”. Click + below to add this sport’s own photos.
+            </p>
+          )}
+          <PagePhotos
+            key={`ph-${open}`}
+            page={{ ...sport, title: sport.name || 'Sport' }}
+            path={[]}
+            update={(p, v) => setSport(open, { ...sport, [p[p.length - 1]]: v })}
+            {...mp}
+          />
         </>
       )}
     </div>

@@ -1,5 +1,7 @@
-import { useId, useState } from 'react';
+import { useId, useRef, useState } from 'react';
 import { MediaPicker } from './MediaLibrary.jsx';
+import { api } from './api.js';
+import { AdjustAsCopy } from './PhotoEditor.jsx';
 
 export function Field({ label, hint, children, wide }) {
   const id = useId();
@@ -116,6 +118,31 @@ const kindOfUrl = (u) => (/\.(mp4|webm|m4v|mov)(\?|#|$)/i.test(u || '') ? 'video
 
 export function ImageField({ label, value, onChange, hint, kind = 'image', media, onMediaChange }) {
   const [open, setOpen] = useState(false);
+  const [adjust, setAdjust] = useState(false);
+  const [busy, setBusy] = useState('');
+  const [err, setErr] = useState('');
+  const fileRef = useRef(null);
+  const accept = kind === 'video' ? 'video/mp4,video/webm' : kind === 'document' ? 'application/pdf,.pdf' : 'image/*';
+  // Choose / Change opens the computer's file explorer; the file is uploaded to the media library and used here
+  const openFiles = () => {
+    if (!fileRef.current) return;
+    fileRef.current.value = '';
+    fileRef.current.click();
+  };
+  const uploadFile = async (file) => {
+    if (!file) return;
+    setErr('');
+    setBusy(`Uploading ${file.name}…`);
+    try {
+      const item = await api.upload(file);
+      onMediaChange?.([item, ...(media || [])]);
+      onChange(item.url);
+    } catch (e) {
+      setErr(`Upload failed: ${e.message}`);
+    } finally {
+      setBusy('');
+    }
+  };
   const valueKind = value ? kindOfUrl(value) : kind;
   const isVideo = valueKind === 'video';
   const mismatch = value && valueKind !== kind;
@@ -131,9 +158,18 @@ export function ImageField({ label, value, onChange, hint, kind = 'image', media
           )}
         </div>
         <div className="a-imagefield__actions">
-          <button type="button" className="a-btn a-btn--small" onClick={() => setOpen(true)}>
-            {value ? 'Change' : 'Choose'}
+          <input ref={fileRef} type="file" accept={accept} hidden onChange={(e) => uploadFile(e.target.files[0])} />
+          <button type="button" className="a-btn a-btn--small" onClick={openFiles} disabled={!!busy} title="Opens your computer's files">
+            {busy ? 'Uploading…' : value ? '📁 Change' : '📁 Choose'}
           </button>
+          <button type="button" className="a-btn a-btn--small a-btn--ghost" onClick={() => setOpen(true)} disabled={!!busy} title="Pick a file that is already uploaded">
+            🖼 Library
+          </button>
+          {value && valueKind === 'image' && (
+            <button type="button" className="a-btn a-btn--small a-btn--ghost" onClick={() => setAdjust(true)} title="Crop, zoom, rotate, brightness…">
+              ✂ Adjust
+            </button>
+          )}
           {value && (
             <button type="button" className="a-btn a-btn--small a-btn--ghost" onClick={() => onChange('')}>
               Clear
@@ -147,7 +183,23 @@ export function ImageField({ label, value, onChange, hint, kind = 'image', media
           This field expects {kind === 'image' ? 'an image' : `a ${kind}`}, but a {valueKind} is selected. Click Clear and choose the right file.
         </p>
       )}
+      {busy && <p className="a-hint">⏳ {busy}</p>}
+      {err && <p className="a-alert a-alert--warn">{err}</p>}
       {hint && <p className="a-hint">{hint}</p>}
+      {adjust && (
+        <AdjustAsCopy
+          src={value}
+          initialRatio={/banner|hero/i.test(String(label)) ? 'banner' : undefined}
+          name={(media || []).find((m) => m.url === value)?.name}
+          media={media}
+          onMediaChange={onMediaChange}
+          onClose={() => setAdjust(false)}
+          onDone={(item) => {
+            onChange(item.url);
+            setAdjust(false);
+          }}
+        />
+      )}
       {open && (
         <MediaPicker
           kind={kind}

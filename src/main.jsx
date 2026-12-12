@@ -6,6 +6,7 @@ import { ContentProvider } from './content/ContentContext.jsx';
 import Splash, { shouldShowSplash } from './components/Splash/Splash.jsx';
 import './styles/global.css';
 import './styles/ribbon-motion.css';
+import './styles/theme-modern.css'; // "Modern premium" look — remove this line to go back to the previous look
 import { initLanguage } from './i18n/language.js';
 
 // English / Hindi / Odia (switch in the top strip). Must run before React renders.

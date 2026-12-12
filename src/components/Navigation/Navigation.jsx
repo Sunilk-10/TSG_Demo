@@ -6,11 +6,11 @@ import useMediaQuery from '../../hooks/useMediaQuery.js';
 // Navigation tree built from the live content (edited in /admin).
 function buildNav(sections, categories) {
   return [
-    ...sections.map((s) => ({
+    ...sections.filter((s) => s.show !== false).map((s) => ({
       id: s.id,
       label: s.label,
       path: s.path,
-      items: s.children.map((c) => ({ label: c.title, to: childPath(s, c) })),
+      items: s.children.filter((c) => c.show !== false).map((c) => ({ label: c.title, to: childPath(s, c) })),
     })),
     {
       id: 'gallery',
@@ -139,7 +139,7 @@ export default function Navigation({ open }) {
               </div>
               <ul
                 id={`menu-${item.id}`}
-                className={`dropdown ${alignRight ? 'dropdown--right' : ''}`}
+                className={`dropdown ${alignRight ? 'dropdown--right' : ''} ${item.items.length > 8 ? 'dropdown--cols' : ''}`}
                 hidden={!expanded}
                 onKeyDown={onMenuKey}
               >
